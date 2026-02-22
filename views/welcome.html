@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to VeeTech Edu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/welcome.css" />
+  </head>
+  <body>
+    <div class="welcome-container">
+      <main class="welcome-main">
+        <!-- Hero Image Section -->
+        <div class="hero-section">
+          <div class="hero-image"></div>
+          <div class="hero-gradient"></div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="welcome-content">
+          <div class="icon-wrapper animate-fade-up">
+            <svg
+              class="icon-mobile"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+          <h1 class="welcome-title animate-fade-up delay-1">
+            Welcome to VeeTech
+          </h1>
+          <p class="welcome-description animate-fade-up delay-2">
+            Your one-stop platform for CBT exam preparation. Empowering students
+            and schools for success.
+          </p>
+        </div>
+      </main>
+
+      <!-- CTA Button -->
+      <div class="welcome-footer animate-fade-up delay-3">
+        <button
+          class="btn-get-started"
+          onclick="window.location.href='login.html'"
+        >
+          Get Started
+        </button>
+      </div>
+    </div>
+
+    <script src="/js/welcome.js"></script>
+    <script src="/js/auth-utils.js"></script>
+  </body>
+</html>

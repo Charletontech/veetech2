@@ -1,0 +1,290 @@
+/* ===================================
+   REVIEW ANSWERS PAGE STYLES
+   Create this as review-answers.css
+   =================================== */
+
+/* Score Badge in Header */
+.score-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.875rem;
+  min-width: 3.5rem;
+  transition: all var(--transition-base);
+}
+
+/* Question Status Badge */
+.question-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+  transition: all var(--transition-base);
+}
+
+.status-correct {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 2px solid #10b981;
+}
+
+.status-wrong {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 2px solid #ef4444;
+}
+
+.status-unanswered {
+  background-color: rgba(156, 163, 175, 0.1);
+  color: #6b7280;
+  border: 2px solid #9ca3af;
+}
+
+.question-status .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+/* Review Options Styling */
+.review-option {
+  position: relative;
+  cursor: default;
+  transition: all var(--transition-base);
+}
+
+.review-option.correct-answer {
+  border-color: #10b981;
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+.review-option.correct-answer:hover {
+  background-color: rgba(16, 185, 129, 0.15);
+  transform: none;
+}
+
+.review-option.wrong-answer {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.review-option.wrong-answer:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  transform: none;
+}
+
+.review-option.selected {
+  border-width: 2px;
+}
+
+/* Option Icons */
+.option-icon {
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.correct-icon {
+  color: #10b981;
+}
+
+.wrong-icon {
+  color: #ef4444;
+}
+
+.review-option .option-radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Answer Explanation */
+.answer-explanation {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.explanation-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--primary);
+}
+
+.explanation-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.explanation-header .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+#explanationText {
+  color: var(--text);
+  line-height: 1.7;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* Finish Review Button */
+.btn-finish-review {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  margin-top: 1rem;
+}
+
+.btn-finish-review:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-finish-review .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+/* Dark Mode Adjustments */
+.dark .answer-explanation {
+  background-color: rgba(19, 164, 236, 0.15);
+  border-left-color: var(--primary);
+}
+
+.dark .review-option.correct-answer {
+  background-color: rgba(16, 185, 129, 0.15);
+}
+
+.dark .review-option.wrong-answer {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .question-status {
+    font-size: 0.8125rem;
+    padding: 0.5rem 0.875rem;
+  }
+
+  .question-status .material-symbols-outlined {
+    font-size: 1.125rem;
+  }
+
+  .score-badge {
+    font-size: 0.8125rem;
+    padding: 0.375rem 0.875rem;
+    min-width: 3rem;
+  }
+
+  .answer-explanation {
+    padding: 1.25rem;
+  }
+
+  .explanation-header h3 {
+    font-size: 0.9375rem;
+  }
+
+  #explanationText {
+    font-size: 0.875rem;
+  }
+
+  .btn-finish-review {
+    font-size: 0.875rem;
+    padding: 0.75rem 1.25rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .question-status {
+    font-size: 0.875rem;
+  }
+}
+
+/* Animation for correct/wrong indicators */
+.review-option.correct-answer,
+.review-option.wrong-answer {
+  animation: highlightAnswer 0.4s ease-out;
+}
+
+@keyframes highlightAnswer {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Improved visibility for selected answers */
+.review-option.selected .option-text {
+  font-weight: 600;
+}
+
+.review-option.correct-answer .option-text {
+  color: #059669;
+}
+
+.review-option.wrong-answer .option-text {
+  color: #dc2626;
+}
+
+.dark .review-option.correct-answer .option-text {
+  color: #10b981;
+}
+
+.dark .review-option.wrong-answer .option-text {
+  color: #ef4444;
+}
+
+/* Smooth scrolling for question navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus states for accessibility */
+.btn-finish-review:focus,
+.btn-nav:focus {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}

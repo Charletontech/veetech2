@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech Admin - Manage Codes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/admin-dashboard.css" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+          <button class="btn-back" onclick="goBack()">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <h1 class="header-title">Manage Access Codes</h1>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="admin-content">
+          <!-- Statistics Cards -->
+          <section class="section">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon total">
+                  <span class="material-symbols-outlined">inventory</span>
+                </div>
+                <div class="stat-details">
+                  <p class="stat-label">Total Codes</p>
+                  <p class="stat-value" id="totalCodes">0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon unused">
+                  <span class="material-symbols-outlined">check_circle</span>
+                </div>
+                <div class="stat-details">
+                  <p class="stat-label">Unused</p>
+                  <p class="stat-value" id="unusedCodes">0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon used">
+                  <span class="material-symbols-outlined">verified</span>
+                </div>
+                <div class="stat-details">
+                  <p class="stat-label">Used</p>
+                  <p class="stat-value" id="usedCodes">0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon expired">
+                  <span class="material-symbols-outlined">schedule</span>
+                </div>
+                <div class="stat-details">
+                  <p class="stat-label">Expired</p>
+                  <p class="stat-value" id="expiredCodes">0</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Generate Codes Section -->
+          <section class="section">
+            <h2 class="section-title">Generate New Codes</h2>
+            <div class="generate-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="codeQuantity" class="form-label">Quantity</label>
+                  <input
+                    type="number"
+                    id="codeQuantity"
+                    class="form-input"
+                    placeholder="Enter number of codes"
+                    min="1"
+                    max="1000"
+                    value="10"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="codeExpiry" class="form-label"
+                    >Expiry (Days)</label
+                  >
+                  <input
+                    type="number"
+                    id="codeExpiry"
+                    class="form-input"
+                    placeholder="Days until expiry"
+                    min="1"
+                    max="365"
+                    value="365"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="codeExpiry" class="form-label">Exam Type</label>
+
+                  <select id="examType" class="form-input">
+                    <option value="waec">WAEC</option>
+                    <option value="jamb">JAMB</option>
+                    <option value="both">Both</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn-primary btn-full" onclick="generateCodes()">
+                <span class="material-symbols-outlined">add</span>
+                Generate Codes
+              </button>
+            </div>
+          </section>
+
+          <!-- Codes List -->
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Access Codes</h2>
+              <div class="filter-controls">
+                <select
+                  id="statusFilter"
+                  class="filter-select"
+                  onchange="filterCodes()"
+                >
+                  <option value="all">All Status</option>
+                  <option value="unused">Unused</option>
+                  <option value="used">Used</option>
+                  <option value="expired">Expired</option>
+                </select>
+                <button class="btn-export" onclick="exportCodes()">
+                  <span class="material-symbols-outlined">download</span>
+                  Export
+                </button>
+              </div>
+            </div>
+
+            <div class="codes-table-container">
+              <table class="codes-table" id="codesTable">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Expires</th>
+                    <th>Used By</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="codesTableBody">
+                  <!-- Codes will be loaded here dynamically -->
+                  <tr>
+                    <td colspan="6" class="text-center text-muted">
+                      Loading codes...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+              <button class="btn-page" onclick="previousPage()" id="btnPrev">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              <span class="page-info" id="pageInfo">Page 1 of 1</span>
+              <button class="btn-page" onclick="nextPage()" id="btnNext">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="/admin/admin-dashboard.html" class="nav-item">
+          <span class="material-symbols-outlined outline">home</span>
+          <p class="nav-label">Dashboard</p>
+        </a>
+        <a href="/admin/manage-schools.html" class="nav-item">
+          <span class="material-symbols-outlined outline">school</span>
+          <p class="nav-label">Schools</p>
+        </a>
+        <a href="/admin/manage-subscriptions.html" class="nav-item">
+          <span class="material-symbols-outlined outline">credit_card</span>
+          <p class="nav-label">Subscriptions</p>
+        </a>
+        <a href="/admin/manage-codes.html" class="nav-item active">
+          <span class="material-symbols-outlined">code</span>
+          <p class="nav-label">Codes</p>
+        </a>
+        <a href="/admin/admin-settings.html" class="nav-item">
+          <span class="material-symbols-outlined outline">settings</span>
+          <p class="nav-label">Settings</p>
+        </a>
+      </nav>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/admin-dashboard.js"></script>
+    <script src="/js/auth-utils.js"></script>
+
+    <script>
+      let currentPage = 1;
+      let totalPages = 1;
+      let currentFilter = "all";
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadCodesStatistics();
+        loadCodes();
+      });
+
+      function goBack() {
+        window.history.back();
+      }
+
+      async function loadCodesStatistics() {
+        try {
+          const response = await fetch("/api/admin/codes/statistics", {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+          });
+
+          if (response.ok) {
+            var data = await response.json();
+            data = data.statistics;
+            document.getElementById("totalCodes").textContent = data.total || 0;
+            document.getElementById("unusedCodes").textContent =
+              data.unused || 0;
+            document.getElementById("usedCodes").textContent = data.used || 0;
+            document.getElementById("expiredCodes").textContent =
+              data.expired || 0;
+          }
+        } catch (error) {
+          console.error("Error loading statistics:", error);
+        }
+      }
+
+      async function loadCodes(page = 1) {
+        try {
+          const response = await fetch(
+            `/api/admin/codes?page=${page}&status=${currentFilter}`,
+            {
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem("token")}`,
+              },
+            }
+          );
+
+          if (response.ok) {
+            const data = await response.json();
+            displayCodes(data.codes);
+            updatePagination(data.pagination);
+          }
+        } catch (error) {
+          console.error("Error loading codes:", error);
+        }
+      }
+
+      function displayCodes(codes) {
+        const tbody = document.getElementById("codesTableBody");
+
+        if (!codes || codes.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="6" class="text-center text-muted">No codes found</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = codes
+          .map(
+            (code) => `
+                <tr>
+                    <td><code class="code-display">${code.code}</code></td>
+                    <td><span class="status-badge status-${code.status}">${
+              code.status
+            }</span></td>
+                    <td>${new Date(code.createdAt).toLocaleDateString()}</td>
+                    <td>${new Date(code.expiresAt).toLocaleDateString()}</td>
+                    <td>${code.usedBy || "-"}</td>
+                    <td>
+                        <button class="btn-icon" onclick="copyCode('${
+                          code.code
+                        }')" title="Copy">
+                            <span class="material-symbols-outlined">content_copy</span>
+                        </button>
+                        ${
+                          code.status === "unused"
+                            ? `
+                        <button class="btn-icon btn-delete" onclick="deleteCode(${code.id})" title="Delete">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                        `
+                            : ""
+                        }
+                    </td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      function updatePagination(pagination) {
+        currentPage = pagination.currentPage;
+        totalPages = pagination.totalPages;
+        document.getElementById(
+          "pageInfo"
+        ).textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById("btnPrev").disabled = currentPage === 1;
+        document.getElementById("btnNext").disabled =
+          currentPage === totalPages;
+      }
+
+      function filterCodes() {
+        currentFilter = document.getElementById("statusFilter").value;
+        currentPage = 1;
+        loadCodes(currentPage);
+      }
+
+      function previousPage() {
+        if (currentPage > 1) {
+          loadCodes(currentPage - 1);
+        }
+      }
+
+      function nextPage() {
+        if (currentPage < totalPages) {
+          loadCodes(currentPage + 1);
+        }
+      }
+
+      async function generateCodes() {
+        const quantity = document.getElementById("codeQuantity").value;
+        const expiry = document.getElementById("codeExpiry").value;
+        const examType = document.getElementById("examType").value;
+
+        if (!quantity || quantity < 1 || quantity > 1000) {
+          UIUtils.showToast("info", "Please enter a valid quantity (1-1000)");
+          return;
+        }
+
+        if (!expiry || expiry < 1 || expiry > 365) {
+          UIUtils.showToast("info", "Please enter a valid expiry (1-365 days)");
+          return;
+        }
+
+        if (examType !== "waec" && examType !== "jamb" && examType !== "both") {
+          UIUtils.showToast("info", "Please select a valid exam type");
+          return;
+        }
+
+        try {
+          const response = await fetch("/api/admin/codes/generate", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+            body: JSON.stringify({
+              quantity: parseInt(quantity),
+              expiryDays: parseInt(expiry),
+              examType,
+            }),
+          });
+
+          const data = await response.json();
+          console.log(data);
+
+          if (response.ok) {
+            UIUtils.showToast(
+              "success",
+              "Success",
+              data.message || `${quantity} codes generated successfully!`
+            );
+            loadCodesStatistics();
+            loadCodes(currentPage);
+          } else {
+            const data = await response.json();
+            alert(data.message || "Failed to generate codes");
+          }
+        } catch (error) {
+          console.error("Error generating codes:", error);
+          alert("An error occurred. Please try again.");
+        }
+      }
+
+      function copyCode(code) {
+        navigator.clipboard.writeText(code).then(() => {
+          UIUtils.showToast("success", "Code copied to clipboard!");
+        });
+      }
+
+      async function deleteCode(codeId) {
+        if (!confirm("Are you sure you want to delete this code?")) {
+          return;
+        }
+
+        try {
+          const response = await fetch(`/api/admin/codes/${codeId}`, {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+          });
+
+          if (response.ok) {
+            alert("Code deleted successfully");
+            loadCodesStatistics();
+            loadCodes(currentPage);
+          } else {
+            const data = await response.json();
+            alert(data.message || "Failed to delete code");
+          }
+        } catch (error) {
+          console.error("Error deleting code:", error);
+          alert("An error occurred. Please try again.");
+        }
+      }
+
+      function exportCodes() {
+        window.location.href = `/api/admin/codes/export?status=${currentFilter}&token=${localStorage.getItem(
+          "token"
+        )}`;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Review Answers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/exam.css" />
+    <link rel="stylesheet" href="/css/review-answers.css" />
+  </head>
+  <body>
+    <div class="exam-container">
+      <!-- Header -->
+      <header class="exam-header">
+        <button class="btn-exit" onclick="confirmExit()">
+          <span class="material-symbols-outlined outline">arrow_back</span>
+        </button>
+        <div class="exam-header-info">
+          <h1 class="subject-title" id="examTitle">Review Answers</h1>
+          <p class="question-counter" id="questionCounter">Loading...</p>
+        </div>
+        <div class="score-badge" id="scoreBadge">
+          <span id="scoreText">0%</span>
+        </div>
+      </header>
+
+      <!-- Progress Bar -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Content -->
+      <main class="exam-main">
+        <div class="question-section">
+          <!-- Question Status Badge -->
+          <div class="question-status" id="questionStatus">
+            <span class="material-symbols-outlined" id="statusIcon"
+              >check_circle</span
+            >
+            <span id="statusText">Correct</span>
+          </div>
+
+          <!-- Question Text -->
+          <div class="question-text" id="questionText">Loading question...</div>
+
+          <!-- Options Container -->
+          <div class="options-container" id="optionsContainer">
+            <!-- Options will be dynamically loaded -->
+          </div>
+
+          <!-- Answer Explanation -->
+          <div
+            class="answer-explanation"
+            id="answerExplanation"
+            style="display: none"
+          >
+            <div class="explanation-header">
+              <span class="material-symbols-outlined">lightbulb</span>
+              <h3>Explanation</h3>
+            </div>
+            <p id="explanationText"></p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer Navigation -->
+      <footer class="exam-footer">
+        <div class="navigation-buttons">
+          <button
+            class="btn-nav btn-previous"
+            id="btnPrevious"
+            onclick="previousQuestion()"
+            disabled
+          >
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Previous</span>
+          </button>
+          <button
+            class="btn-nav btn-next"
+            id="btnNext"
+            onclick="nextQuestion()"
+          >
+            <span>Next</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+        <button class="btn-finish-review" onclick="finishReview()">
+          <span class="material-symbols-outlined">home</span>
+          <span>Back to Dashboard</span>
+        </button>
+      </footer>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script src="/js/review-answers.js"></script>
+  </body>
+</html>

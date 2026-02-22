@@ -1,0 +1,43 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="script-src 'self' 'unsafe-inline' https://js.paystack.co"
+    />
+    <title>Subscribe</title>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+  </head>
+  <body>
+    <h2>Subscribe for ₦5000/month</h2>
+    <input type="email" id="email" placeholder="Your Email" />
+    <button class="btn">Subscribe Now</button>
+
+    <script>
+      function payWithPaystack() {
+        const email = document.getElementById("email").value;
+
+        const popup = new Paystack();
+
+        popup.newTransaction({
+          key: "pk_live_762f0154f432f6d9ecc91e1d05ada10a9fba975d",
+          email: "sample@email.com",
+          amount: 23400,
+          onSuccess: (transaction) => {
+            console.log(transaction);
+          },
+          onLoad: (response) => {
+            console.log("onLoad: ", response);
+          },
+          onCancel: () => {
+            console.log("onCancel");
+          },
+          onError: (error) => {
+            console.log("Error: ", error.message);
+          },
+        });
+      }
+    </script>
+  </body>
+</html>

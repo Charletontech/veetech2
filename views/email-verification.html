@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Email Verification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <div class="verify-container">
+      <div class="verify-content">
+        <div class="verify-icon-wrapper">
+          <span class="material-symbols-outlined verify-icon"
+            >mark_email_unread</span
+          >
+        </div>
+
+        <h1 class="verify-title">Verify Your Email</h1>
+        <p class="verify-description">
+          We've sent a verification link to your email address. Please check
+          your inbox and follow the instructions to complete your registration.
+        </p>
+
+        <div class="verify-actions">
+          <button class="btn-resend" onclick="resendVerification()">
+            Resend Verification Link
+          </button>
+          <a href="login.html" class="btn-back-login">Back to Login</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/auth-utils.js"></script>
+  </body>
+</html>

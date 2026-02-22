@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Exam Instructions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/exam.css" />
+    <link rel="stylesheet" href="/css/exam-instructions.css" />
+  </head>
+  <body>
+    <div class="instructions-container">
+      <!-- Header -->
+      <header class="instructions-header">
+        <button class="btn-close" onclick="goBack()">
+          <span class="material-symbols-outlined outline">arrow_back</span>
+        </button>
+        <h1 class="header-title">Instructions</h1>
+        <div class="header-spacer"></div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="instructions-main">
+        <!-- Exam Type Badge -->
+        <div class="exam-badge">
+          <h2 class="exam-type" id="examType">WAEC</h2>
+          <p class="exam-full-name" id="examFullName">
+            West African Examinations Council
+          </p>
+        </div>
+
+        <!-- Exam Details -->
+        <div class="exam-details">
+          <div class="detail-item">
+            <div class="detail-icon">
+              <span class="material-symbols-outlined outline">schedule</span>
+            </div>
+            <span class="detail-label">Duration</span>
+            <span class="detail-value" id="examDuration">45 minutes</span>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon">
+              <span class="material-symbols-outlined outline">pin</span>
+            </div>
+            <span class="detail-label">Questions</span>
+            <span class="detail-value" id="examQuestions">50</span>
+          </div>
+        </div>
+
+        <!-- Subject Display Section -->
+        <div class="subject-section">
+          <h3 class="subject-section-title">
+            <span class="material-symbols-outlined">library_books</span>
+            <span id="subjectSectionLabel">Subject</span>
+          </h3>
+          <div class="subject-display" id="examSubject">
+            <!-- Will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Instructions Text -->
+        <div class="instructions-text">
+          <h3 class="instructions-heading">
+            <span class="material-symbols-outlined">info</span>
+            Read Carefully
+          </h3>
+          <div class="instructions-content">
+            <p class="instructions-description" id="examInstructions">
+              This exam is designed to assess your understanding. Please ensure
+              you have a stable internet connection before starting. Good luck!
+            </p>
+
+            <div class="instructions-rules">
+              <h4 class="rules-title">Important Rules:</h4>
+              <ul class="rules-list">
+                <li>
+                  <span class="material-symbols-outlined">check_circle</span>
+                  Answer all questions to the best of your ability
+                </li>
+                <li>
+                  <span class="material-symbols-outlined">check_circle</span>
+                  You can navigate back and forth between questions
+                </li>
+                <li>
+                  <span class="material-symbols-outlined">check_circle</span>
+                  Your progress is automatically saved
+                </li>
+                <li>
+                  <span class="material-symbols-outlined">check_circle</span>
+                  The exam will auto-submit when time expires
+                </li>
+                <li>
+                  <span class="material-symbols-outlined">warning</span>
+                  Do not refresh or close the browser during the exam
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="instructions-footer">
+        <button class="btn-start-exam" onclick="initiateExam()">
+          <span class="material-symbols-outlined">play_arrow</span>
+          <span>Start Exam</span>
+        </button>
+      </footer>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script src="/js/exam.js"></script>
+
+    <div id="loadingModal" class="loading-modal">
+      <div class="loading-modal-content">
+        <div class="spinner"></div>
+        <p id="loadingModalText">Setting up your exam...</p>
+      </div>
+    </div>
+  </body>
+</html>

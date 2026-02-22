@@ -1,0 +1,657 @@
+/* ===================================
+   School Dashboard Styles
+   =================================== */
+
+.school-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.school-main {
+  flex: 1;
+  padding-bottom: 5rem;
+}
+
+/* Header */
+.school-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: var(--bg);
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.header-spacer {
+  width: 2rem;
+}
+
+/* Content */
+.school-content {
+  padding: 0 1rem 1rem;
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+/* Subscription Grid */
+.subscription-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.card-icon .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+.verified {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.calendar {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.users {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.person-add {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.card-details {
+  flex: 1;
+}
+
+.card-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.card-value, .status-active {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.status-active.active {
+  color: #10b981;
+}
+
+.status-active.inactive {
+  color: #ef4444;
+}
+
+/* Students Section */
+.btn-register {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.btn-register:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.students-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.student-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.student-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.student-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.student-info {
+  flex: 1;
+}
+
+.student-name {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.student-grade {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.btn-delete:hover {
+  color: #ef4444;
+  transform: scale(1.1);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 4rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  z-index: 50;
+}
+
+.dark .bottom-nav {
+  background-color: rgba(30, 41, 59, 0.8);
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex: 1;
+  height: 100%;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+.nav-item .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+.nav-label {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  color: var(--primary);
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .school-content {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 2rem 2rem;
+  }
+
+  .subscription-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .students-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .school-main {
+    padding-bottom: 2rem;
+  }
+
+  .bottom-nav {
+    position: static;
+    background-color: transparent;
+    backdrop-filter: none;
+    border-top: none;
+    max-width: 1024px;
+    margin: 2rem auto 0;
+    padding: 0 2rem;
+  }
+
+  .nav-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .nav-item:hover {
+    background-color: var(--primary-light);
+  }
+
+  .nav-label {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ===================================
+   Enhanced Welcome Section Styles (RESPONSIVE)
+   =================================== */
+
+/* Welcome Section */
+.welcome-section {
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.welcome-card {
+  background: linear-gradient(135deg, var(--primary), #0891b2);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.welcome-card::after {
+  content: "";
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.welcome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-text {
+  flex: 1;
+}
+
+.welcome-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.welcome-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.welcome-subtitle .material-symbols-outlined {
+  font-size: 1.125rem;
+}
+
+/* Wallet Display */
+.wallet-display {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.wallet-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wallet-icon .material-symbols-outlined {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.wallet-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.wallet-label {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.wallet-amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+/* Top Up Button */
+.btn-topup {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: white;
+  color: var(--primary);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-topup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn-topup:active {
+  transform: translateY(0);
+}
+
+.btn-topup .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+/* Dark Mode Adjustments */
+.dark .welcome-card {
+  background: linear-gradient(135deg, #0f8bd1, #0c7ab8);
+}
+
+/* Responsive Design for Welcome Section */
+@media (max-width: 640px) {
+  .welcome-section {
+    padding: 0 1rem;
+  }
+
+  .welcome-card {
+    padding: 1.25rem;
+  }
+
+  .welcome-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wallet-display {
+    justify-content: space-between;
+  }
+
+  .welcome-title {
+    font-size: 1.25rem;
+  }
+
+  .wallet-amount {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 767px) {
+  .welcome-section {
+    padding: 0 1rem;
+  }
+
+  .welcome-header {
+    flex-wrap: wrap;
+  }
+
+  .wallet-display {
+    min-width: 220px;
+  }
+}
+
+@media (min-width: 768px) {
+  .welcome-section {
+    padding: 0 2rem;
+    max-width: 1024px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .welcome-card {
+    padding: 2rem;
+  }
+
+  .welcome-title {
+    font-size: 1.75rem;
+  }
+
+  .welcome-header {
+    align-items: center;
+  }
+
+  .wallet-display {
+    padding: 1rem 1.25rem;
+  }
+
+  .wallet-amount {
+    font-size: 1.5rem;
+  }
+
+  .btn-topup {
+    max-width: 300px;
+    margin-left: auto;
+    padding: 1rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .welcome-section {
+    padding: 0 2rem;
+  }
+
+  .welcome-card {
+    padding: 2.5rem;
+  }
+
+  .welcome-title {
+    font-size: 2rem;
+  }
+
+  .welcome-header {
+    gap: 2rem;
+  }
+
+  .wallet-display {
+    padding: 1.25rem 1.5rem;
+    min-width: 240px;
+  }
+
+  .wallet-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .wallet-icon .material-symbols-outlined {
+    font-size: 1.75rem;
+  }
+
+  .wallet-amount {
+    font-size: 1.75rem;
+  }
+
+  .btn-topup {
+    max-width: 320px;
+    font-size: 1rem;
+  }
+
+  .btn-topup .material-symbols-outlined {
+    font-size: 1.5rem;
+  }
+}
+
+/* Animation for wallet balance update */
+@keyframes balanceUpdate {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.wallet-amount.updated {
+  animation: balanceUpdate 0.3s ease-in-out;
+}
+
+/* Loading State for Welcome Card */
+.welcome-card.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.welcome-card.loading::before {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* Better visual hierarchy */
+.welcome-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

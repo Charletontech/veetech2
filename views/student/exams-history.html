@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Exam History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/student-dashboard.css" />
+    <style>
+      .history-container {
+        padding: 1rem;
+        max-width: 1024px;
+        margin: 0 auto;
+      }
+
+      .history-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .btn-back {
+        width: 2.5rem;
+        height: 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        color: var(--text);
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--fg);
+      }
+
+      /* History Table/List */
+      .history-card {
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th {
+        background-color: var(--bg);
+        padding: 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      td {
+        padding: 1rem;
+        border-top: 1px solid var(--border);
+        color: var(--text);
+        font-size: 0.9375rem;
+      }
+
+      .exam-type-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--radius-full);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .badge-waec {
+        background-color: #e0f2fe;
+        color: #0369a1;
+      }
+
+      .badge-jamb {
+        background-color: #fef3c7;
+        color: #92400e;
+      }
+
+      .score-text {
+        font-weight: 700;
+      }
+
+      .score-high { color: #10b981; }
+      .score-mid { color: #f59e0b; }
+      .score-low { color: #ef4444; }
+
+      .subject-list {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        max-width: 250px;
+      }
+
+      .empty-state {
+        padding: 4rem 2rem;
+        text-align: center;
+      }
+
+      .empty-icon {
+        font-size: 4rem;
+        color: var(--border);
+        margin-bottom: 1rem;
+      }
+
+      @media (max-width: 640px) {
+        .history-card {
+          border: none;
+          background: transparent;
+          box-shadow: none;
+        }
+        
+        table, thead, tbody, th, td, tr {
+          display: block;
+        }
+
+        thead tr {
+          position: absolute;
+          top: -9999px;
+          left: -9999px;
+        }
+
+        tr {
+          background: var(--card-bg);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-md);
+          margin-bottom: 1rem;
+          padding: 1rem;
+        }
+
+        td {
+          border: none;
+          padding: 0.5rem 0;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        td::before {
+          content: attr(data-label);
+          font-weight: 600;
+          color: var(--text-muted);
+          font-size: 0.8125rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <main class="dashboard-main">
+        <div class="history-container">
+          <div class="history-header">
+            <button class="btn-back" onclick="window.location.href='/student/student-dashboard.html'">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h1 class="page-title">Exam History</h1>
+          </div>
+
+          <div class="history-card" id="historyCard">
+            <div class="table-wrapper">
+              <table id="historyTable">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Exam</th>
+                    <th>Subject(s)</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                  <!-- Data will be loaded here -->
+                </tbody>
+              </table>
+            </div>
+            <div id="loadingState" class="empty-state">
+                <div class="spinner"></div>
+                <p>Loading your history...</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="/student/student-dashboard.html" class="nav-item">
+          <span class="material-symbols-outlined outline">home</span>
+          <span class="nav-label">Home</span>
+        </a>
+        <a href="/student/student-dashboard.html#exams" class="nav-item">
+          <span class="material-symbols-outlined outline">school</span>
+          <span class="nav-label">Exams</span>
+        </a>
+        <a href="/student/student-settings.html" class="nav-item">
+          <span class="material-symbols-outlined outline">person</span>
+          <span class="nav-label">Account</span>
+        </a>
+        <a href="/student/student-subscription.html" class="nav-item">
+          <span class="material-symbols-outlined outline">credit_card</span>
+          <span class="nav-label">Subscription</span>
+        </a>
+      </nav>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!AuthUtils.requireAuth("student")) return;
+        await loadExamHistory();
+      });
+
+      async function loadExamHistory() {
+        const tableBody = document.getElementById("historyTableBody");
+        const loadingState = document.getElementById("loadingState");
+        const table = document.getElementById("historyTable");
+
+        try {
+          const { response, data } = await APIUtils.get("/api/students/exams-history");
+          console.log("Exam History API Response:", data);
+
+          loadingState.style.display = "none";
+
+          if (response.ok && data.data && data.data.length > 0) {
+            const historyData = data.data;
+            tableBody.innerHTML = historyData.map(exam => {
+              const date = new Date(exam.completedAt).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+              });
+              
+              const score = parseFloat(exam.percentage);
+              const scoreClass = score >= 70 ? 'score-high' : score >= 50 ? 'score-mid' : 'score-low';
+              
+              let subjects = "";
+              if (exam.examType === 'jamb' && exam.subjects) {
+                // Handle both string and object formats for subjects
+                const rawSubjects = typeof exam.subjects === 'string' ? JSON.parse(exam.subjects) : exam.subjects;
+                subjects = Array.isArray(rawSubjects) ? rawSubjects.join(", ") : "N/A";
+              } else {
+                subjects = exam.subject || "N/A";
+              }
+
+              return `
+                <tr>
+                  <td data-label="Date">${date}</td>
+                  <td data-label="Exam">
+                    <span class="exam-type-badge badge-${exam.examType}">${exam.examType}</span>
+                  </td>
+                  <td data-label="Subject(s)">
+                    <div class="subject-list">${subjects}</div>
+                  </td>
+                  <td data-label="Score">
+                    <span class="score-text ${scoreClass}">${score}%</span>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          } else {
+            table.style.display = "none";
+            document.getElementById("historyCard").innerHTML = `
+              <div class="empty-state">
+                <span class="material-symbols-outlined empty-icon">history_toggle_off</span>
+                <h3>No Exams Yet</h3>
+                <p>You haven't taken any practice exams yet.</p>
+                <button class="btn-primary" style="margin-top: 1rem;" onclick="window.location.href='/student/student-dashboard.html#exams'">Start Practice</button>
+              </div>
+            `;
+          }
+        } catch (error) {
+          console.error("Error loading history:", error);
+          loadingState.innerHTML = `<p style="color: var(--error)">Failed to load history. Please refresh.</p>`;
+        }
+      }
+    </script>
+  </body>
+</html>

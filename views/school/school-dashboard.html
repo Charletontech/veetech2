@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech School - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/school-dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="/css/student-dashboard-jamb-subjects-modal.css"
+    />
+  </head>
+  <body>
+    <div class="school-container">
+      <main class="school-main">
+        <!-- Header -->
+        <header class="school-header">
+          <button class="menu-btn" onclick="toggleMenu()">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 class="header-title">Dashboard</h1>
+          <div class="header-spacer"></div>
+        </header>
+
+        <!-- Welcome Section with Wallet & School Info -->
+        <section class="section welcome-section">
+          <div class="welcome-card">
+            <div class="welcome-header">
+              <div class="welcome-text">
+                <h2 class="welcome-title" id="welcomeTitle">Welcome back!</h2>
+                <p class="welcome-subtitle" id="welcomeSubtitle">
+                  <span class="material-symbols-outlined">business</span>
+                  <span id="schoolInfo">Loading...</span>
+                </p>
+              </div>
+              <div class="wallet-display">
+                <div class="wallet-icon">
+                  <span class="material-symbols-outlined"
+                    >account_balance_wallet</span
+                  >
+                </div>
+                <div class="wallet-info">
+                  <p class="wallet-label">Wallet Balance</p>
+                  <p class="wallet-amount" id="walletAmount">₦0.00</p>
+                </div>
+              </div>
+            </div>
+            <button class="btn-topup" onclick="window.location.href='/school/fund-wallet.html'">
+              <span class="material-symbols-outlined">add_circle</span>
+              <span>Fund Wallet</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="school-content">
+          <!-- Subscription Section -->
+          <section class="section">
+            <h2 class="section-title">Subscription</h2>
+            <div class="subscription-grid">
+              <!-- Subscription Status -->
+              <div class="info-card">
+                <div class="card-icon verified">
+                  <span class="material-symbols-outlined">verified</span>
+                </div>
+                <div class="card-details">
+                  <p class="card-label">Subscription Status</p>
+                  <p class="status-active">Active</p>
+                </div>
+              </div>
+
+              <!-- Expiry Date -->
+              <div class="info-card">
+                <div class="card-icon calendar">
+                  <span class="material-symbols-outlined">event_busy</span>
+                </div>
+                <div class="card-details">
+                  <p class="card-label">Expiry Date</p>
+                  <p class="card-value">2024-08-15</p>
+                </div>
+              </div>
+
+              <!-- Total Students -->
+              <div class="info-card">
+                <div class="card-icon users">
+                  <span class="material-symbols-outlined">groups</span>
+                </div>
+                <div class="card-details">
+                  <p class="card-label">Total Students</p>
+                  <p class="card-value">500</p>
+                </div>
+              </div>
+
+              <!-- Registered Students -->
+              <div class="info-card">
+                <div class="card-icon person-add">
+                  <span class="material-symbols-outlined">person_add</span>
+                </div>
+                <div class="card-details">
+                  <p class="card-label">Students Registered</p>
+                  <p class="card-value">250</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Students Section -->
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Students</h2>
+              <button class="btn-register" onclick="registerStudent()">
+                <span class="material-symbols-outlined">add</span>
+                <span>Register</span>
+              </button>
+            </div>
+
+            <div class="students-list">
+              <!-- Student Card 1 -->
+              <div class="student-card">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3944nUwaQBHhBm0FtQnc1utAupBxPDMTpAnoLhKYXFfFY82waxyfRvHFvT6-mE6UBY_s80717aubInCmxon5RPi3LqoA17uk1m-ylDzCgQAWpfrNcl9A0XVfcQYAcLFNQmj4IQ5Bp7wFq6HrHiKJvwjEvwlJJvJTBvmc046f4Y6yVFMu0gAYnv7bHBualu_DftpwCgGmhUr6Ncz2POaNxBD2CskJbGSy5HSZmYfwC5doE0Lt5kkpIZ4W4YBeuH8CxWPYyU4uxnW2z"
+                  alt="Ethan Carter"
+                  class="student-avatar"
+                />
+                <div class="student-info">
+                  <p class="student-name">Ethan Carter</p>
+                  <p class="student-grade">Grade 12</p>
+                </div>
+                <button class="btn-delete" onclick="deleteStudent(1)">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+
+              <!-- Student Card 2 -->
+              <div class="student-card">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDatTqLIIWAL525eHOc0LPzmu6NIO16A4I053lnj1U5Dp45dYTo7elorwxrRh9J6lZCsi5-V1NLJoWjktiF7DpIFRUv4GeHkamydKJCX5K7rO0-5UJ6ijSHEj_SlVvsuUsPhpDP06dzn-dvabALa-v4O5Mk84Z_oPjZN38AeBLv1PsmB8Cr1tYGJoTp2gIvchDqCB9h3TA0dX4MGKL3DFrc4Kl09KDrtqOUaEq08O8t7WwV3Di-mA0LGib3yL2JIHNSXcAaIWcx0FBD"
+                  alt="Olivia Bennett"
+                  class="student-avatar"
+                />
+                <div class="student-info">
+                  <p class="student-name">Olivia Bennett</p>
+                  <p class="student-grade">Grade 11</p>
+                </div>
+                <button class="btn-delete" onclick="deleteStudent(2)">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+
+              <!-- Student Card 3 -->
+              <div class="student-card">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt53mGPsm5XK9fboyzz4Bb-Y_Oh1v_yBih1ZlAF41P5BQDdFBlDB6WLHvBrRebCbPF-Gzlh4C9lT12SgNK3rsa9SF-Zl94cSLkF_Kg6U7z150ZeeNtweQ47VWAktCVYHpeZjsmVjKVi474gNJurirQafgFhVHX36qzGEnG8xrMmrEUlHNvVBkWWGKTj3tmrQDC1kVlpuGujAFzIwK2vSrOMUXamt_Xn5I82AJbZONg35beZsSNkZ1y-AZ1LDokisQWSz9oWiTJXwNn"
+                  alt="Noah Thompson"
+                  class="student-avatar"
+                />
+                <div class="student-info">
+                  <p class="student-name">Noah Thompson</p>
+                  <p class="student-grade">Grade 12</p>
+                </div>
+                <button class="btn-delete" onclick="deleteStudent(3)">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+
+              <!-- Student Card 4 -->
+              <div class="student-card">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_uCHEcJKSURlWSSELBEd99M_xOc2A8rHiIXyJ_2V8SgHERXwGWfZhMtyz8Z7qChmy6qFlWvvQ7GXW-v_qhikyxtGnaKluB7Mr6BBC9PYbUrSC_mb5I_RVmAzxzLX-Z573J4vlmjH_pTO8RkAseITXk-YqyaMXshp-FF9cta4EK40YLUMMT80Py4NjQvFu_xLv72DCiWjpBkJ_3UvgY7a5H3fZbfYq5CyL6t8yc5nRnZiRIOES64DYqAhWnZkDvqfbzMEIsH8E3xTi"
+                  alt="Ava Harper"
+                  class="student-avatar"
+                />
+                <div class="student-info">
+                  <p class="student-name">Ava Harper</p>
+                  <p class="student-grade">Grade 11</p>
+                </div>
+                <button class="btn-delete" onclick="deleteStudent(4)">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="/school/school-dashboard.html" class="nav-item active">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="/school/register-student.html" class="nav-item">
+          <span class="material-symbols-outlined outline">school</span>
+          <span class="nav-label">Students</span>
+        </a>
+        <a href="/school/subscription.html" class="nav-item">
+          <span class="material-symbols-outlined outline">credit_card</span>
+          <span class="nav-label">Subscription</span>
+        </a>
+        <a href="/school/school-settings.html" class="nav-item">
+          <span class="material-symbols-outlined outline">settings</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/school-dashboard.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/student-dashboard.css" />
+    <link rel="stylesheet" href="/css/student-settings.css" />
+
+    <!-- CoolAlerts -->
+    <script src="/js/libs/coolalert.min.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header">
+          <button class="menu-btn" onclick="goBack()">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <h1 class="header-title">Settings</h1>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="dashboard-content">
+          <!-- Account Settings Group -->
+          <section class="section">
+            <div class="settings-group">
+              <a href="#" class="settings-item" onclick="changePassword(event)">
+                <span>Change Password</span>
+                <span class="material-symbols-outlined">chevron_right</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- General Settings Group -->
+          <section class="section" style="margin-top: 1rem">
+            <div class="settings-group">
+              <a href="#" class="settings-item">
+                <span>Terms of Service</span>
+                <span class="material-symbols-outlined">chevron_right</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- App Version -->
+          <section class="section" style="margin-top: 1rem">
+            <div class="settings-group">
+              <div class="settings-item-info">
+                <span class="info-label">App Version</span>
+                <span class="info-value">1.0.0</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="/student/student-dashboard.html" class="nav-item">
+          <span class="material-symbols-outlined">home</span>
+          <span class="nav-label">Home</span>
+        </a>
+        <a href="/student/student-dashboard.html#exams" class="nav-item">
+          <span class="material-symbols-outlined">school</span>
+          <span class="nav-label">Exams</span>
+        </a>
+        <a href="/student/student-settings.html" class="nav-item active">
+          <span class="material-symbols-outlined">person</span>
+          <span class="nav-label">Account</span>
+        </a>
+        <a href="/student/student-subscription.html" class="nav-item">
+          <span class="material-symbols-outlined">credit_card</span>
+          <span class="nav-label">Subscription</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePasswordModal">
+      <div class="modal-content">
+        <h3 class="modal-title">Change Password</h3>
+        <form id="changePasswordForm" style="margin-top: 1.5rem">
+          <div class="form-group">
+            <label for="currentPassword" class="form-label"
+              >Current Password</label
+            >
+            <input
+              type="password"
+              id="currentPassword"
+              class="form-input"
+              required
+            />
+          </div>
+          <div class="form-group-flex">
+            <div class="form-group">
+              <label for="newPassword" class="form-label">New Password</label>
+              <input
+                type="password"
+                id="newPassword"
+                class="form-input"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword" class="form-label"
+                >Confirm New Password</label
+              >
+              <input
+                type="password"
+                id="confirmPassword"
+                class="form-input"
+                required
+              />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('changePasswordModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-confirm">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/js/auth-utils.js"></script>
+    <script>
+      function goBack() {
+        window.history.back();
+      }
+
+      function changePassword(e) {
+        e.preventDefault();
+        document.getElementById("changePasswordModal").classList.add("active");
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove("active");
+      }
+
+      // Handle password change
+      document
+        .getElementById("changePasswordForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const currentPassword =
+            document.getElementById("currentPassword").value;
+          const newPassword = document.getElementById("newPassword").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+          if (newPassword !== confirmPassword) {
+            UIUtils.showToast(
+              "error",
+              "Oops...",
+              "New passwords do not match!"
+            );
+
+            return;
+          }
+
+          if (!ValidationUtils.isStrongPassword(newPassword)) {
+            UIUtils.showToast(
+              "error",
+              "Oops...",
+              "Password must be at least 8 characters with uppercase, lowercase, and numbers"
+            );
+
+            return;
+          }
+
+          try {
+            const { data } = await APIUtils.put(
+              "/api/students/change-password",
+              {
+                currentPassword,
+                newPassword,
+              }
+            );
+
+            if (data.success) {
+              AuthUtils.updateToken(data.token);
+              UIUtils.showToast(
+                "success",
+                "Success!",
+                "Password changed successfully!"
+              );
+
+              closeModal("changePasswordModal");
+              document.getElementById("changePasswordForm").reset();
+            } else {
+              UIUtils.showToast(
+                "error",
+                "Oops...",
+                data.message || "Failed to change password"
+              );
+            }
+          } catch (error) {
+            console.error("Error:", error);
+            UIUtils.showToast(
+              "error",
+              "Oops...",
+              "An error occurred. Please try again."
+            );
+          }
+        });
+
+      // Check authentication
+      document.addEventListener("DOMContentLoaded", () => {
+        AuthUtils.requireAuth("student");
+      });
+    </script>
+  </body>
+</html>

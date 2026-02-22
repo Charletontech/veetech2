@@ -1,0 +1,124 @@
+id: 862351b8d56e003d7c689084856f9f88
+secret: c8fa0ad118de308f8d67ef947b61cc85
+
+
+| Service                         | Free Tier Details                         | Node.js SDK Available | Integration Type | Notes                                                                                                          |
+| ------------------------------- | ----------------------------------------- | --------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| **MailerSend**                  | 3,000 emails/month                        | ✅ Yes                | API              | Great for transactional emails; includes templates and A/B testing. ([MailerSend][1])                          |
+| **Amazon SES**                  | 3,000 emails/month (within AWS Free Tier) | ✅ Yes                | API              | Cost-effective; ideal for AWS users; requires IAM setup. ([Email vendor selection][2])                         |
+| **SendPulse**                   | 15,000 emails/month                       | ✅ Yes                | API              | Suitable for email marketing; includes automation features. ([Email vendor selection][2])                      |
+| **Brevo (formerly Sendinblue)** | 300 emails/day (approx. 9,000/month)      | ✅ Yes                | API              | Comprehensive marketing tools; includes CRM and automation. ([Email vendor selection][2])                      |
+| **SparkPost**                   | 10,000 emails/month                       | ✅ Yes                | API              | Advanced analytics and reporting; good for medium-scale projects. ([aotsend.com][3])                           |
+| **Mailtrap**                    | 1,000 emails/month                        | ✅ Yes                | API              | Focused on email testing and deliverability; ideal for development environments. ([Email vendor selection][2]) |
+| **Postmark**                    | 100 emails/month                          | ✅ Yes                | API              | Optimized for transactional emails; fast delivery speeds. ([postmarkapp.com][4])                               |
+| **Mailgun**                     | 5,000 emails/month for first 3 months     | ✅ Yes                | API              | Developer-friendly; includes email tracking and analytics. ([Medium][5])                                       |
+| **Resend**                      | 3,000 emails/month                        | ✅ Yes                | API              | Simple API; suitable for developers seeking ease of use. ([Email vendor selection][2])                         |
+| **Maileroo**                    | Free tier available                       | ✅ Yes                | API              | Includes email tracking, templates, and analytics. ([maileroo.com][6])                                         |
+
+[1]: https://www.mailersend.com/sdk/nodejs?utm_source=chatgpt.com "Fast and Reliable Email API for Node.js - MailerSend"
+[2]: https://www.emailvendorselection.com/best-email-api/?utm_source=chatgpt.com "11 Best Email API Services for Developers in 2025 (Reviewed)"
+[3]: https://www.aotsend.com/blog/p8531.html?utm_source=chatgpt.com "Best 10 Free Mail APIs for Developers in 2024 - Send Email API for Developer Service Provider | AOTsend"
+[4]: https://postmarkapp.com/send-email/node?utm_source=chatgpt.com "Send emails with Node.js"
+[5]: https://medium.com/%40gobindathakur/send-email-from-your-node-js-application-by-using-mailgun-api-services-bbedc7c45c19?utm_source=chatgpt.com "Send email from your Node.js application by using MailGun API services | by Gobinda Thakur | Medium"
+[6]: https://maileroo.com/free-email-api?utm_source=chatgpt.com "Free Email API for Developers | Maileroo"
+
+===================================WITH TEMPLATE====================================
+const axios = require('axios');
+
+// Step 1: Get access token
+async function getAccessToken() {
+const response = await axios.post('https://api.sendpulse.com/oauth/access_token', {
+grant_type: 'client_credentials',
+client_id: 'YOUR_CLIENT_ID',
+client_secret: 'YOUR_CLIENT_SECRET'
+});
+return response.data.access_token;
+}
+
+// Step 2: Send email using template
+async function sendTemplateEmail() {
+const token = await getAccessToken();
+
+const emailData = {
+email: {
+template: {
+id: 'YOUR_TEMPLATE_ID' // Replace with your actual template ID
+},
+subject: 'Welcome to Our Service!',
+from: {
+name: 'Your Company',
+email: 'your@email.com'
+},
+to: [
+{
+email: 'recipient@email.com',
+name: 'Recipient Name'
+}
+],
+variables: {
+name: 'John',
+order_id: '12345',
+dashboard_link: 'https://example.com/dashboard'
+}
+}
+};
+
+const response = await axios.post('https://api.sendpulse.com/smtp/emails', emailData, {
+headers: {
+Authorization: `Bearer ${token}`,
+'Content-Type': 'application/json'
+}
+});
+
+console.log(response.data);
+}
+
+sendTemplateEmail();
+
+===================================WITHOUT TEMPLATE====================================
+const axios = require('axios');
+const base64 = require('base-64');
+
+// Step 1: Get access token
+async function getAccessToken() {
+const response = await axios.post('https://api.sendpulse.com/oauth/access_token', {
+grant_type: 'client_credentials',
+client_id: 'YOUR_CLIENT_ID',
+client_secret: 'YOUR_CLIENT_SECRET'
+});
+return response.data.access_token;
+}
+
+// Step 2: Send email
+async function sendEmail() {
+const token = await getAccessToken();
+
+const emailData = {
+email: {
+html: base64.encode('<h1>Hello from Node.js!</h1>'),
+text: base64.encode('Hello from Node.js!'),
+subject: 'Test Email',
+from: {
+name: 'Your Name',
+email: 'your@email.com'
+},
+to: [
+{
+email: 'recipient@email.com',
+name: 'Recipient Name'
+}
+]
+}
+};
+
+const response = await axios.post('https://api.sendpulse.com/smtp/emails', emailData, {
+headers: {
+Authorization: `Bearer ${token}`,
+'Content-Type': 'application/json'
+}
+});
+
+console.log(response.data);
+}
+
+sendEmail();

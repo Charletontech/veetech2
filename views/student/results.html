@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Exam Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/results.css" />
+  </head>
+  <body>
+    <div class="results-container">
+      <!-- Confetti Animation -->
+      <div class="confetti-container">
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+      </div>
+
+      <main class="results-main">
+        <!-- Header -->
+        <header class="results-header">
+          <button class="btn-close" onclick="goToDashboard()">
+            <svg class="close-icon" fill="currentColor" viewBox="0 0 256 256">
+              <path
+                d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"
+              ></path>
+            </svg>
+          </button>
+          <h1 class="header-title">Results</h1>
+        </header>
+
+        <!-- Score Display -->
+        <div class="score-section">
+          <!-- Decorative Stars -->
+          <svg
+            class="star-decoration star-top-left"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M12 2L9.44 8.56L2 9.44L7.72 14.28L6.16 21.4L12 17.8L17.84 21.4L16.28 14.28L22 9.44L14.56 8.56L12 2Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+          <svg
+            class="star-decoration star-bottom-right"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M12 2L9.44 8.56L2 9.44L7.72 14.28L6.16 21.4L12 17.8L17.84 21.4L16.28 14.28L22 9.44L14.56 8.56L12 2Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1"
+            />
+          </svg>
+
+          <div class="score-circle-container">
+            <div class="score-circle-outer">
+              <div class="score-circle-middle">
+                <div class="score-circle-inner">
+                  <span class="score-percentage" id="scorePercentage">0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Congratulations -->
+        <div class="congrats-section">
+          <h2 class="congrats-title">
+            Congratulations, <span id="studentName">Alex</span>!
+          </h2>
+          <p class="congrats-text">
+            You've successfully completed the exam. Here's a summary of your
+            performance.
+          </p>
+        </div>
+
+        <!-- Score Summary -->
+        <div class="summary-card">
+          <p class="summary-text">
+            You answered
+            <span class="summary-highlight" id="correctAnswers"
+              >85 out of 100</span
+            >
+            questions correctly.
+          </p>
+        </div>
+
+        <!-- Review Button -->
+        <button class="btn-review" onclick="reviewAnswers()">
+          Review Correct Answers
+        </button>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="/student/student-dashboard.html" class="nav-item">
+          <span class="material-symbols-outlined">home</span>
+          <span class="nav-label">Home</span>
+        </a>
+        <a href="/student/student-dashboard.html#exams" class="nav-item">
+          <span class="material-symbols-outlined">school</span>
+          <span class="nav-label">Exams</span>
+        </a>
+        <a href="/student/student-settings.html" class="nav-item">
+          <span class="material-symbols-outlined">person</span>
+          <span class="nav-label">Account</span>
+        </a>
+        <a href="/student/student-subscription.html" class="nav-item">
+          <span class="material-symbols-outlined">credit_card</span>
+          <span class="nav-label">Subscription</span>
+        </a>
+      </nav>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/results.js"></script>
+    <script src="/js/auth-utils.js"></script>
+  </body>
+</html>

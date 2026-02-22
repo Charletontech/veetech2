@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - CBT Exam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/exam.css" />
+  </head>
+  <body>
+    <div class="exam-container">
+      <!-- Exam Header -->
+      <header class="exam-header">
+        <button class="btn-exit" onclick="confirmExit()">
+          <span class="material-symbols-outlined outline">close</span>
+        </button>
+        <div class="exam-header-info">
+          <h1 class="subject-title" id="subjectTitle">English Language</h1>
+          <p class="question-counter" id="questionCounter">Question 5 of 20</p>
+        </div>
+        <div class="timer-badge" id="timerBadge">
+          <span class="timer-text" id="timerText">14:32</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </header>
+
+      <!-- Exam Content -->
+      <main class="exam-main">
+        <div class="question-section">
+          <p class="question-text" id="questionText">
+            Which of the following is NOT a characteristic of a good research
+            question?
+          </p>
+
+          <div class="options-container" id="optionsContainer">
+            <!-- Options will be dynamically loaded -->
+          </div>
+        </div>
+      </main>
+
+      <!-- Exam Footer -->
+      <footer class="exam-footer">
+        <div class="navigation-buttons">
+          <button
+            class="btn-nav btn-previous"
+            id="btnPrevious"
+            onclick="previousQuestion()"
+          >
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Previous</span>
+          </button>
+          <button
+            class="btn-nav btn-next"
+            id="btnNext"
+            onclick="nextQuestion()"
+          >
+            <span>Next</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+        <button
+          class="btn-submit-exam"
+          id="btnSubmit"
+          onclick="confirmSubmit()"
+        >
+          Submit Exam
+        </button>
+      </footer>
+    </div>
+
+    <!-- Exit Confirmation Modal -->
+    <div class="modal" id="exitModal">
+      <div class="modal-content">
+        <h3 class="modal-title">Exit Exam?</h3>
+        <p class="modal-text">
+          Are you sure you want to exit? Your progress will be lost.
+        </p>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal('exitModal')">
+            Cancel
+          </button>
+          <button class="btn-confirm" onclick="exitExam()">Exit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Confirmation Modal -->
+    <div class="modal" id="submitModal">
+      <div class="modal-content">
+        <h3 class="modal-title">Submit Exam?</h3>
+        <p class="modal-text">
+          You have answered <span id="answeredCount">0</span> out of
+          <span id="totalCount">0</span> questions. Do you want to submit?
+        </p>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal('submitModal')">
+            Cancel
+          </button>
+          <button class="btn-confirm" onclick="submitExam()">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/exam.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,366 @@
+/* ===================================
+   Results Page Styles
+   =================================== */
+
+.results-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.results-main {
+    flex: 1;
+    padding-bottom: 5rem;
+}
+
+/* Header */
+.results-header {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.close-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.header-title {
+    flex: 1;
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--fg);
+    padding-right: 2.5rem;
+}
+
+/* Confetti Animation */
+.confetti-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ffd700;
+    opacity: 0;
+    animation: confetti-fall 5s linear infinite;
+}
+
+.confetti:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.confetti:nth-child(2) {
+    left: 20%;
+    animation-delay: -1s;
+}
+
+.confetti:nth-child(3) {
+    left: 30%;
+    animation-delay: -2s;
+    background-color: #ff4500;
+}
+
+.confetti:nth-child(4) {
+    left: 40%;
+    animation-delay: -0.5s;
+}
+
+.confetti:nth-child(5) {
+    left: 50%;
+    animation-delay: -1.5s;
+    background-color: #00ced1;
+}
+
+.confetti:nth-child(6) {
+    left: 60%;
+    animation-delay: -2.5s;
+}
+
+.confetti:nth-child(7) {
+    left: 70%;
+    animation-delay: -1s;
+    background-color: #ff69b4;
+}
+
+.confetti:nth-child(8) {
+    left: 80%;
+    animation-delay: -3s;
+}
+
+.confetti:nth-child(9) {
+    left: 90%;
+    animation-delay: -0.2s;
+    background-color: #32cd32;
+}
+
+.confetti:nth-child(10) {
+    left: 5%;
+    animation-delay: -2.2s;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Score Section */
+.score-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.star-decoration {
+    position: absolute;
+    width: 3.75rem;
+    height: 3.75rem;
+    color: rgba(19, 164, 236, 0.2);
+}
+
+.star-top-left {
+    top: -0.5rem;
+    left: -1.5rem;
+}
+
+.star-bottom-right {
+    bottom: -0.5rem;
+    right: -1.5rem;
+}
+
+.dark .star-decoration {
+    color: rgba(19, 164, 236, 0.3);
+}
+
+.score-circle-container {
+    position: relative;
+    z-index: 2;
+}
+
+.score-circle-outer {
+    width: 12rem;
+    height: 12rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-light);
+    border-radius: var(--radius-full);
+    animation: pulse-scale 2s ease-in-out infinite;
+}
+
+.score-circle-middle {
+    width: 10rem;
+    height: 10rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-dark);
+    border-radius: var(--radius-full);
+}
+
+.score-circle-inner {
+    width: 8rem;
+    height: 8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    border-radius: var(--radius-full);
+}
+
+.score-percentage {
+    font-size: 3rem;
+    font-weight: 900;
+    color: white;
+}
+
+@keyframes pulse-scale {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Congratulations Section */
+.congrats-section {
+    text-align: center;
+    padding: 0 1rem;
+    margin-top: 1rem;
+}
+
+.congrats-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 0.5rem;
+}
+
+.congrats-text {
+    max-width: 28rem;
+    margin: 0 auto;
+    color: var(--text-muted);
+}
+
+/* Summary Card */
+.summary-card {
+    max-width: 24rem;
+    margin: 1.5rem auto;
+    padding: 1rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.summary-text {
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.summary-highlight {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Review Button */
+.btn-review {
+    display: block;
+    max-width: 24rem;
+    width: calc(100% - 2rem);
+    margin: 2rem auto 0;
+    padding: 0.75rem 1rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(19, 164, 236, 0.3);
+    transition: all var(--transition-base);
+}
+
+.btn-review:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(19, 164, 236, 0.4);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    z-index: 50;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    flex: 1;
+    padding: 0.5rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.nav-item.active {
+    color: var(--primary);
+    background-color: var(--primary-light);
+    border-radius: var(--radius-md);
+}
+
+.nav-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.nav-label {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+}
+
+.nav-item:hover {
+    color: var(--primary);
+}
+
+/* Score Animation */
+@keyframes count-up {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.score-percentage {
+    animation: count-up 0.6s ease-out;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .score-circle-outer {
+        width: 15rem;
+        height: 15rem;
+    }
+
+    .score-circle-middle {
+        width: 12.5rem;
+        height: 12.5rem;
+    }
+
+    .score-circle-inner {
+        width: 10rem;
+        height: 10rem;
+    }
+
+    .score-percentage {
+        font-size: 3.75rem;
+    }
+
+    .congrats-title {
+        font-size: 2.25rem;
+    }
+
+    .congrats-text {
+        font-size: 1.125rem;
+    }
+}

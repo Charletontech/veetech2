@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - School Subscription</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/school-dashboard.css" />
+  </head>
+  <body>
+    <div class="school-container">
+      <main class="school-main">
+        <!-- Header -->
+        <header class="school-header">
+          <button class="btn-back" onclick="goBack()">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <h1 class="header-title subscription-title">Subscription</h1>
+          <div class="wallet-badge">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span id="walletBalance">₦0.00</span>
+          </div>
+        </header>
+
+        <div class="school-content">
+          <!-- Current Subscription Section -->
+          <section class="section" id="current-subscription-section" style="display: none;">
+            <h2 class="section-title">Current Subscription</h2>
+            <div id="current-subscription-details">
+              <div class="current-subscription-card">
+                <h3 class="plan-name">Current Plan: ${subscription.plan.replace(/_/g, ' ')}</h3>
+                <p>Expires on: ${new Date(subscription.expiryDate).toLocaleDateString()}</p>
+                <p>Students limit: ${subscription.totalStudents}</p>
+                <p>Registered students: ${subscription.registeredStudents}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Subscription Plans Section -->
+          <section class="section">
+            <h2 class="section-title">Choose a Plan</h2>
+            <div class="plans-grid">
+              <!-- Monthly Plan -->
+              <div class="subscription-plan-card">
+                <h3 class="plan-name">Monthly Plan</h3>
+                <p class="plan-price">₦10,000</p>
+                <p class="plan-description">Per month for up to 500 students.</p>
+                <input type="number" id="monthly-students" class="form-input" placeholder="Number of students" min="1" max="500">
+                <button class="btn btn-primary btn-full" onclick="subscribe('monthly')">Subscribe</button>
+              </div>
+
+              <!-- Per Term Plan -->
+              <div class="subscription-plan-card">
+                <h3 class="plan-name">Per Term Plan</h3>
+                <p class="plan-price">₦30,000</p>
+                <p class="plan-description">Per term (3 months) for up to 500 students.</p>
+                <input type="number" id="per_term-students" class="form-input" placeholder="Number of students" min="1" max="500">
+                <button class="btn btn-primary btn-full" onclick="subscribe('per_term')">Subscribe</button>
+              </div>
+
+              <!-- Per Term Pro Plan -->
+              <div class="subscription-plan-card">
+                <h3 class="plan-name">Per Term Pro Plan</h3>
+                <p class="plan-price">₦50,000</p>
+                <p class="plan-description">Per term (3 months) for over 500 students.</p>
+                <input type="number" id="per_term_pro-students" class="form-input" placeholder="Number of students" min="501">
+                <button class="btn btn-primary btn-full" onclick="subscribe('per_term_pro')">Subscribe</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="/school/school-dashboard.html" class="nav-item">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="/school/register-student.html" class="nav-item">
+          <span class="material-symbols-outlined outline">school</span>
+          <span class="nav-label">Students</span>
+        </a>
+        <a href="/school/subscription.html" class="nav-item active">
+          <span class="material-symbols-outlined outline">credit_card</span>
+          <span class="nav-label">Subscription</span>
+        </a>
+        <a href="/school/school-settings.html" class="nav-item">
+          <span class="material-symbols-outlined outline">settings</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        AuthUtils.requireAuth("school");
+        loadSubscriptionStatus();
+        loadWalletBalance();
+      });
+
+      function goBack() {
+        window.history.back();
+      }
+
+      async function loadWalletBalance() {
+        try {
+            const { response, data } = await APIUtils.get("/api/schools/subscription");
+            if (response.ok) {
+                const school = data.data;
+                const walletElement = document.getElementById("walletBalance");
+                if (walletElement) {
+                    walletElement.textContent = `₦${parseFloat(school.wallet).toFixed(2)}`;
+                }
+            }
+        } catch (error) {
+            console.error("Error loading wallet balance:", error);
+        }
+      }
+
+      async function loadSubscriptionStatus() {
+        try {
+          const { response, data } = await APIUtils.get("/api/schools/subscription");
+          if (response.ok && data.data.status === 'active') {
+            const subscription = data.data;
+            const currentSubscriptionSection = document.getElementById("current-subscription-section");
+            const currentSubscriptionDetails = document.getElementById("current-subscription-details");
+
+            currentSubscriptionSection.style.display = "block";
+
+            currentSubscriptionDetails.innerHTML = `
+              <div class="current-subscription-card">
+                <div class="card-header">
+                  <span class="material-symbols-outlined">workspace_premium</span>
+                  <h3 class="plan-name">Current Plan: ${subscription.plan.replace(/_/g, ' ')}</h3>
+                </div>
+                <div class="card-details-grid">
+                  <div class="detail-item">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <div class="detail-info">
+                      <h4>Expires On</h4>
+                      <p>${new Date(subscription.expiryDate).toLocaleDateString()}</p>
+                    </div>
+                  </div>
+                  <div class="detail-item">
+                    <span class="material-symbols-outlined">group</span>
+                    <div class="detail-info">
+                      <h4>Students Limit</h4>
+                      <p>${subscription.totalStudents}</p>
+                    </div>
+                  </div>
+                  <div class="detail-item">
+                    <span class="material-symbols-outlined">how_to_reg</span>
+                    <div class="detail-info">
+                      <h4>Registered Students</h4>
+                      <p>${subscription.registeredStudents}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        } catch (error) {
+          console.error("Error loading subscription status:", error);
+        }
+      }
+
+      async function subscribe(plan) {
+        const studentsInput = document.getElementById(`${plan}-students`);
+        const totalStudents = parseInt(studentsInput.value);
+
+        if (isNaN(totalStudents) || totalStudents <= 0) {
+          UIUtils.showToast("error", "Invalid Input", "Please enter a valid number of students.");
+          return;
+        }
+
+        UIUtils.showDialog(
+          "warning",
+          "Confirm Subscription",
+          `Are you sure you want to subscribe to the ${plan.replace(/_/g, ' ')} plan for ${totalStudents} students?`,
+          async () => {
+            UIUtils.showLoadingModal("Processing your subscription...");
+            try {
+              const { response, data } = await APIUtils.post("/api/schools/subscribe", {
+                plan,
+                totalStudents,
+              });
+
+              UIUtils.hideLoadingModal();
+
+              if (response.ok) {
+                UIUtils.showToast("success", "Subscription Successful!", data.message);
+                loadSubscriptionStatus();
+                loadWalletBalance();
+              } else {
+                UIUtils.showToast("error", "Subscription Failed", data.message);
+              }
+            } catch (error) {
+              UIUtils.hideLoadingModal();
+              console.error("Subscription error:", error);
+              UIUtils.showToast("error", "Network Error", "Please check your connection and try again.");
+            }
+          }
+        );
+      }
+    </script>
+  </body>
+</html>

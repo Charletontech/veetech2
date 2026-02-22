@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <!-- Header -->
+      <header class="auth-header">
+        <h1 class="auth-logo">VeeTech</h1>
+      </header>
+
+      <!-- Main Content -->
+      <main class="auth-main">
+        <div class="auth-content">
+          <div class="auth-intro">
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to continue your journey.</p>
+          </div>
+
+          <form class="auth-form" id="loginForm">
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <div class="form-options">
+              <a href="forgot-password.html" class="forgot-link"
+                >Forgot Password?</a
+              >
+            </div>
+
+            <button type="submit" class="btn-primary btn-full btn-submit">
+              Login
+            </button>
+          </form>
+
+          <!-- Social Login -->
+          <!-- <div class="social-divider">
+            <span class="divider-text">Or continue with</span>
+          </div> -->
+
+          <!-- <div class="social-buttons">
+            <button class="social-btn" onclick="handleSocialLogin('facebook')">
+              <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  clip-rule="evenodd"
+                  d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                  fill-rule="evenodd"
+                />
+              </svg>
+              <span>Facebook</span>
+            </button>
+            <button class="social-btn" onclick="handleSocialLogin('google')">
+              <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M21.35,11.1H12.18V13.83H18.69C18.36,17.64 15.19,19.27 12.19,19.27C8.36,19.27 5,16.25 5,12C5,7.75 8.36,4.73 12.19,4.73C14.76,4.73 16.84,5.88 17.59,7.15L19.93,5.19C18.11,3.24 15.34,2 12.19,2C6.92,2 2.73,6.58 2.73,12C2.73,17.42 6.92,22 12.19,22C17.6,22 21.54,18.33 21.54,12.29C21.54,11.84 21.48,11.47 21.35,11.1Z"
+                />
+              </svg>
+              <span>Google</span>
+            </button>
+          </div> -->
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="auth-footer">
+        <p class="footer-text">
+          Don't have an account?
+          <span onclick="showSignUpOptions()" class="footer-link">Sign Up</span>
+        </p>
+        <!-- <p class="footer-text">
+          <a href="email-verification.html" class="footer-link"
+            >Resend Email Verification</a
+          >
+        </p> -->
+      </footer>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+      function showSignUpOptions() {
+        const schoolUrl = "/school/school-register.html";
+        const studentUrl = "/signup.html";
+
+        CoolAlert.show({
+          title: "Select Account Type",
+          html: "Do you want to register as a single <b> Student</b> or a <b>School</b>",
+          icon: "info",
+          showCancelButton: true,
+          confirmButtonText: "School",
+          cancelButtonText: "Student",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location = schoolUrl;
+          } else {
+            window.location = studentUrl;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

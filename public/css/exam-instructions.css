@@ -1,0 +1,484 @@
+/* ===================================
+   EXAM INSTRUCTIONS PAGE STYLES
+   Create this as exam-instructions.css
+   =================================== */
+
+.instructions-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+/* Header */
+.instructions-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text);
+  transition: all var(--transition-fast);
+}
+
+.btn-close:hover {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.header-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.header-spacer {
+  width: 2.5rem;
+}
+
+/* Main Content */
+.instructions-main {
+  flex: 1;
+  padding: 1.5rem 1rem 5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Exam Badge */
+.exam-badge {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-hover) 100%
+  );
+  border-radius: var(--radius-lg);
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.exam-type {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.exam-full-name {
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+}
+
+/* Exam Details */
+.exam-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  background-color: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+}
+
+.detail-icon .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+.detail-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+/* Subject Section */
+.subject-section {
+  margin-bottom: 2rem;
+}
+
+.subject-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.subject-section-title .material-symbols-outlined {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.subject-display {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+/* Single Subject Display (WAEC) */
+.subject-display.single-subject {
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.subject-display.single-subject::before {
+  content: "📚";
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* JAMB Subjects Grid */
+.jamb-subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.subject-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  background-color: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.subject-chip:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.subject-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.subject-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+}
+
+/* Instructions Text */
+.instructions-text {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.instructions-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 1rem;
+}
+
+.instructions-heading .material-symbols-outlined {
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.instructions-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.instructions-description {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* Instructions Rules */
+.instructions-rules {
+  background-color: var(--bg);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  border-left: 4px solid var(--primary);
+}
+
+.rules-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 1rem;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rules-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.rules-list li .material-symbols-outlined {
+  font-size: 1.125rem;
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.rules-list li:last-child .material-symbols-outlined {
+  color: #f59e0b;
+}
+
+/* Footer */
+.instructions-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background-color: var(--card-bg);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.btn-start-exam {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-start-exam:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+}
+
+.btn-start-exam:active {
+  transform: translateY(0);
+}
+
+.btn-start-exam .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .instructions-main {
+    padding: 1rem 0.875rem 5rem;
+  }
+
+  .exam-badge {
+    padding: 1.5rem 1rem;
+  }
+
+  .exam-type {
+    font-size: 2rem;
+  }
+
+  .exam-full-name {
+    font-size: 0.875rem;
+  }
+
+  .exam-details {
+    grid-template-columns: 1fr;
+  }
+
+  .jamb-subjects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subject-chip {
+    padding: 1rem;
+  }
+
+  .instructions-text {
+    padding: 1.25rem;
+  }
+
+  .instructions-rules {
+    padding: 1rem;
+  }
+
+  .btn-start-exam {
+    font-size: 1rem;
+    padding: 0.875rem 1.5rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .jamb-subjects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 769px) {
+  .instructions-main {
+    padding: 2rem 1.5rem 6rem;
+  }
+
+  .exam-details {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .instructions-footer {
+    padding: 1.5rem;
+  }
+
+  .btn-start-exam {
+    max-width: 500px;
+    padding: 1.125rem 2.5rem;
+  }
+}
+
+/* Dark Mode Adjustments */
+.dark .exam-badge {
+  background: linear-gradient(135deg, var(--primary) 0%, #0f8bd1 100%);
+}
+
+.dark .subject-chip {
+  background-color: var(--input-bg);
+}
+
+.dark .subject-chip:hover {
+  background-color: rgba(19, 164, 236, 0.15);
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.instructions-main > * {
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+
+.exam-badge {
+  animation-delay: 0.1s;
+}
+
+.exam-details {
+  animation-delay: 0.2s;
+}
+
+.subject-section {
+  animation-delay: 0.3s;
+}
+
+.instructions-text {
+  animation-delay: 0.4s;
+}
+
+/* Pulse animation for start button */
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 10px 15px -3px rgba(19, 164, 236, 0.3);
+  }
+  50% {
+    box-shadow: 0 10px 25px -3px rgba(19, 164, 236, 0.5);
+  }
+}
+
+.btn-start-exam {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.btn-start-exam:hover {
+  animation: none;
+}

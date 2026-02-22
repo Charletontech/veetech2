@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech School - Register Student</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/school-dashboard.css" />
+  </head>
+  <body>
+    <div class="school-container">
+      <main class="school-main">
+        <!-- Header -->
+        <header class="school-header">
+          <button class="btn-back" onclick="goBack()">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <h1 class="header-title">Register Student</h1>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="school-content">
+          <!-- Registration Form -->
+          <section class="section">
+            <form class="auth-form" id="registerStudentForm">
+              <div class="form-group">
+                <label for="fullName" class="form-label"
+                  >Student Full Name *</label
+                >
+                <input
+                  type="text"
+                  id="fullName"
+                  class="form-input"
+                  placeholder="Enter student's full name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address *</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-input"
+                  placeholder="student@example.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="studentId" class="form-label"
+                  >Student ID (Optional)</label
+                >
+                <input
+                  type="text"
+                  id="studentId"
+                  class="form-input"
+                  placeholder="Enter student ID"
+                />
+                <p class="form-note">
+                  This will help you track the student in your records
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label for="grade" class="form-label">Grade/Class *</label>
+                <select id="grade" class="form-input" required>
+                  <option value="">Select grade</option>
+                  <option value="JSS1">JSS 1</option>
+                  <option value="JSS2">JSS 2</option>
+                  <option value="JSS3">JSS 3</option>
+                  <option value="SS1">SS 1</option>
+                  <option value="SS2">SS 2</option>
+                  <option value="SS3">SS 3</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Default Password</label>
+                <div class="password-info">
+                  <p
+                    style="
+                      color: var(--text-muted);
+                      font-size: 0.875rem;
+                      margin-bottom: 0.5rem;
+                    "
+                  >
+                    A temporary password will be generated and sent to the
+                    student's email.
+                  </p>
+                  <p style="color: var(--text-muted); font-size: 0.875rem">
+                    Students must change this password on first login.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="btn-primary btn-full"
+                id="registerBtn"
+              >
+                <span class="material-symbols-outlined">person_add</span>
+                Register Student
+              </button>
+            </form>
+          </section>
+
+          <!-- Info Box -->
+          <section class="section">
+            <div
+              class="info-box"
+              style="
+                padding: 1rem;
+                background-color: var(--primary-light);
+                border-left: 4px solid var(--primary);
+                border-radius: var(--radius-md);
+              "
+            >
+              <h3
+                style="
+                  font-size: 0.875rem;
+                  font-weight: 700;
+                  color: var(--fg);
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <span
+                  class="material-symbols-outlined"
+                  style="font-size: 1rem; vertical-align: middle"
+                  >info</span
+                >
+                Important Information
+              </h3>
+              <ul
+                style="
+                  margin-left: 1.25rem;
+                  font-size: 0.875rem;
+                  color: var(--text-muted);
+                  line-height: 1.6;
+                "
+              >
+                <li>
+                  Students registered under your school have automatic access to
+                  exams
+                </li>
+                <li>
+                  Access is valid as long as your school subscription is active
+                </li>
+                <li>Student count is limited by your subscription plan</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="/school/school-dashboard.html" class="nav-item">
+          <span class="material-symbols-outlined outline">dashboard</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="/school/register-student.html" class="nav-item active">
+          <span class="material-symbols-outlined">school</span>
+          <span class="nav-label">Students</span>
+        </a>
+        <a href="/school/subscription.html" class="nav-item">
+          <span class="material-symbols-outlined outline">credit_card</span>
+          <span class="nav-label">Subscription</span>
+        </a>
+        <a href="/school/school-settings.html" class="nav-item">
+          <span class="material-symbols-outlined outline">settings</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Success Modal -->
+    <!-- <div class="modal" id="successModal">
+      <div class="modal-content">
+        <div style="text-align: center; margin-bottom: 1rem">
+          <div
+            style="
+              width: 4rem;
+              height: 4rem;
+              margin: 0 auto 1rem;
+              background-color: var(--primary-light);
+              border-radius: var(--radius-full);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <span
+              class="material-symbols-outlined"
+              style="font-size: 2rem; color: var(--primary)"
+              >check_circle</span
+            >
+          </div>
+        </div>
+        <h3 class="modal-title">Student Registered Successfully!</h3>
+        <p class="modal-text" id="successMessage">
+          The student has been registered and will receive login credentials via
+          email.
+        </p>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal('successModal')">
+            Close
+          </button>
+          <button class="btn-confirm" onclick="registerAnother()">
+            Register Another
+          </button>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- <script src="/js/school-registration.js"></script> -->
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        AuthUtils.requireAuth("school");
+      });
+
+      function goBack() {
+        window.location.href = "school-dashboard.html";
+      }
+
+      // Handle form submission
+      document
+        .getElementById("registerStudentForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const registerBtn = document.getElementById("registerBtn");
+          const formData = {
+            fullName: ValidationUtils.sanitize(
+              document.getElementById("fullName").value
+            ),
+            email: document.getElementById("email").value,
+            studentId: document.getElementById("studentId").value || null,
+            grade: document.getElementById("grade").value,
+          };
+
+          // Validate email
+          if (!ValidationUtils.isValidEmail(formData.email)) {
+            alert("Please enter a valid email address");
+            return;
+          }
+
+          UIUtils.showLoading(registerBtn);
+
+          try {
+            const { response, data } = await APIUtils.post(
+              "/api/schools/register-student",
+              formData
+            );
+
+            if (response.ok) {
+              UIUtils.showToast(
+                "success",
+                "Student Registered Successfully!",
+                `${formData.fullName} has been registered successfully. Login credentials have been sent to ${formData.email}`
+              );
+
+              document.getElementById("registerStudentForm").reset();
+            } else {
+              UIUtils.showToast(
+                "info",
+                "Student Registration Failed!",
+                data.message || "Failed to register student. Please try again."
+              );
+            }
+          } catch (error) {
+            console.error("Registration error:", error);
+            UIUtils.showToast(
+              "error",
+              "An error occurred",
+              "Network error. Please try again."
+            );
+          } finally {
+            UIUtils.hideLoading(registerBtn);
+          }
+        });
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove("active");
+      }
+
+      function registerAnother() {
+        closeModal("successModal");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.getElementById("fullName").focus();
+      }
+    </script>
+
+    <style>
+      .auth-form {
+        background-color: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .form-note {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+      }
+
+      .password-info {
+        padding: 1rem;
+        background-color: var(--input-bg);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+      }
+    </style>
+  </body>
+</html>

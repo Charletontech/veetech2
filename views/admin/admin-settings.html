@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech Admin - Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/admin-dashboard.css" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+          <button class="btn-back" onclick="goBack()">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <h1 class="header-title">Settings</h1>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="admin-content">
+          <!-- Account Section -->
+          <section class="settings-section">
+            <h2 class="section-label">ACCOUNT</h2>
+            <div class="settings-group">
+              <a href="#" class="settings-item" onclick="changePassword(event)">
+                <span>Change Password</span>
+                <span class="material-symbols-outlined">chevron_right</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Preferences Section -->
+          <section class="settings-section">
+            <h2 class="section-label">PREFERENCES</h2>
+            <div class="settings-group">
+              <div class="settings-item">
+                <span>Dark Mode</span>
+                <label class="toggle-switch">
+                  <input
+                    type="checkbox"
+                    id="darkMode"
+                    onchange="toggleDarkMode()"
+                  />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- General Section -->
+          <section class="settings-section">
+            <h2 class="section-label">GENERAL</h2>
+            <div class="settings-group">
+              <a href="#" class="settings-item">
+                <span>Terms of Service</span>
+                <span class="material-symbols-outlined">chevron_right</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Logout Section -->
+          <div class="logout-section">
+            <button class="btn-logout" onclick="logout()">
+              <span class="material-symbols-outlined">logout</span>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="/admin/admin-dashboard.html" class="nav-item">
+          <span class="material-symbols-outlined outline">home</span>
+          <p class="nav-label">Dashboard</p>
+        </a>
+        <a href="/admin/manage-schools.html" class="nav-item">
+          <span class="material-symbols-outlined outline">school</span>
+          <p class="nav-label">Schools</p>
+        </a>
+        <a href="/admin/manage-subscriptions.html" class="nav-item">
+          <span class="material-symbols-outlined outline">credit_card</span>
+          <p class="nav-label">Subscriptions</p>
+        </a>
+        <a href="/admin/manage-codes.html" class="nav-item">
+          <span class="material-symbols-outlined outline">code</span>
+          <p class="nav-label">Codes</p>
+        </a>
+        <a href="/admin/admin-settings.html" class="nav-item active">
+          <span class="material-symbols-outlined">settings</span>
+          <p class="nav-label">Settings</p>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePasswordModal">
+      <div class="modal-content">
+        <h3 class="modal-title">Change Password</h3>
+        <form id="changePasswordForm" style="margin-top: 1.5rem">
+          <div class="form-group">
+            <label for="currentPassword" class="form-label"
+              >Current Password</label
+            >
+            <input
+              type="password"
+              id="currentPassword"
+              class="form-input"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="newPassword" class="form-label">New Password</label>
+            <input
+              type="password"
+              id="newPassword"
+              class="form-input"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label"
+              >Confirm New Password</label
+            >
+            <input
+              type="password"
+              id="confirmPassword"
+              class="form-input"
+              required
+            />
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('changePasswordModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-confirm">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/js/auth-utils.js"></script>
+    <script src="/js/admin/admin-settings.js"></script>
+  </body>
+</html>

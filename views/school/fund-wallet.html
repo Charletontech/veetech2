@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Fund School Wallet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <style>
+      .fund-wallet-container {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        padding: 1rem;
+      }
+
+      /* Header */
+      .page-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        padding: 1rem 0;
+      }
+
+      .btn-back {
+        width: 2.5rem;
+        height: 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        color: var(--text);
+      }
+
+      .btn-back:hover {
+        background: var(--primary-light);
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateX(-2px);
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--fg);
+        margin: 0;
+      }
+
+      /* Main Content */
+      .fund-wallet-content {
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      /* Current Balance Card */
+      .balance-card {
+        background: linear-gradient(135deg, var(--primary), #0891b2);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .balance-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+      }
+
+      .balance-label {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .balance-amount {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 900;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Fund Wallet Card */
+      .fund-card {
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border);
+      }
+
+      .fund-card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--fg);
+        margin-bottom: 0.5rem;
+      }
+
+      .fund-card-subtitle {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        margin-bottom: 2rem;
+      }
+
+      /* Quick Amount Buttons */
+      .quick-amounts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .quick-amount-btn {
+        padding: 0.875rem;
+        background: var(--input-bg);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 0.9375rem;
+        cursor: pointer;
+        transition: all var(--transition-base);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .quick-amount-btn:hover {
+        border-color: var(--primary);
+        background: var(--primary-light);
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      .quick-amount-btn.active {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: white;
+      }
+
+      .quick-amount-label {
+        font-size: 0.75rem;
+        opacity: 0.8;
+      }
+
+      /* Form Styles */
+      .form-divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+
+      .form-divider::before,
+      .form-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .form-divider span {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 1.25rem;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 1rem 1rem 1rem 3rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        font-family: var(--font-display);
+        color: var(--text);
+        background-color: var(--input-bg);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-light);
+      }
+
+      .form-input::placeholder {
+        color: var(--text-muted);
+        font-weight: 400;
+      }
+
+      /* Submit Button */
+      .btn-submit {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, var(--primary), #0891b2);
+        color: white;
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--transition-base);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-submit:active {
+        transform: translateY(0);
+      }
+
+      .btn-submit:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-submit .material-symbols-outlined {
+        font-size: 1.25rem;
+      }
+
+      /* Info Box */
+      .info-box {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background: var(--primary-light);
+        border: 1px solid var(--primary);
+        border-radius: var(--radius-md);
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      .info-box .material-symbols-outlined {
+        color: var(--primary);
+        flex-shrink: 0;
+      }
+
+      .info-box-content {
+        flex: 1;
+      }
+
+      .info-box-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--fg);
+        margin-bottom: 0.25rem;
+      }
+
+      .info-box-text {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      /* Responsive */
+      @media (max-width: 640px) {
+        .fund-wallet-container {
+          padding: 0.5rem;
+        }
+
+        .balance-card {
+          padding: 1.5rem;
+        }
+
+        .balance-amount {
+          font-size: 2rem;
+        }
+
+        .fund-card {
+          padding: 1.5rem;
+        }
+
+        .quick-amounts {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .fund-wallet-container {
+          padding: 2rem;
+        }
+
+        .balance-card {
+          padding: 2.5rem;
+        }
+
+        .balance-amount {
+          font-size: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="fund-wallet-container">
+      <!-- Header -->
+      <div class="page-header">
+        <button class="btn-back" onclick="window.history.back()">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 class="page-title">Fund Wallet</h1>
+      </div>
+
+      <!-- Main Content -->
+      <div class="fund-wallet-content">
+        <!-- Current Balance -->
+        <div class="balance-card">
+          <p class="balance-label">Current Balance</p>
+          <h2 class="balance-amount" id="currentBalance">₦0.00</h2>
+        </div>
+
+        <!-- Fund Wallet Form -->
+        <div class="fund-card">
+          <h3 class="fund-card-title">Top Up Your Wallet</h3>
+          <p class="fund-card-subtitle">
+            Choose a quick amount or enter a custom amount to fund your wallet
+          </p>
+
+          <!-- Quick Amount Buttons -->
+          <div class="quick-amounts">
+            <button
+              class="quick-amount-btn"
+              type="button"
+              onclick="selectQuickAmount(10000)"
+            >
+              <span class="quick-amount-label">Quick</span>
+              <span>₦10,000</span>
+            </button>
+            <button
+              class="quick-amount-btn"
+              type="button"
+              onclick="selectQuickAmount(25000)"
+            >
+              <span class="quick-amount-label">Popular</span>
+              <span>₦25,000</span>
+            </button>
+            <button
+              class="quick-amount-btn"
+              type="button"
+              onclick="selectQuickAmount(50000)"
+            >
+              <span class="quick-amount-label">Value</span>
+              <span>₦50,000</span>
+            </button>
+          </div>
+
+          <div class="form-divider">
+            <span>or enter custom amount</span>
+          </div>
+
+          <!-- Form -->
+          <form id="fundWalletForm">
+            <div class="form-group">
+              <label class="form-label" for="amount">Amount (NGN)</label>
+              <div class="input-wrapper">
+                <span class="input-icon material-symbols-outlined"
+                  >payments</span
+                >
+                <input
+                  type="number"
+                  id="amount"
+                  name="amount"
+                  class="form-input"
+                  min="1000"
+                  step="100"
+                  placeholder="Enter amount"
+                  required
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span>Proceed to Payment</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </form>
+
+          <!-- Info Box -->
+          <div class="info-box">
+            <span class="material-symbols-outlined">info</span>
+            <div class="info-box-content">
+              <p class="info-box-title">Secure Payment</p>
+              <p class="info-box-text">
+                Your payment is processed securely through Paystack. Minimum
+                funding amount is ₦1000.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="/school/school-dashboard.html" class="nav-item">
+        <span class="material-symbols-outlined outline">dashboard</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="/school/register-student.html" class="nav-item">
+        <span class="material-symbols-outlined outline">school</span>
+        <span class="nav-label">Students</span>
+      </a>
+      <a href="/school/subscription.html" class="nav-item">
+        <span class="material-symbols-outlined outline">credit_card</span>
+        <span class="nav-label">Subscription</span>
+      </a>
+      <a href="/school/school-settings.html" class="nav-item">
+        <span class="material-symbols-outlined outline">settings</span>
+        <span class="nav-label">Settings</span>
+      </a>
+    </nav>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script>
+      let currentSchool = null;
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        // Check authentication
+        AuthUtils.requireAuth("school");
+
+        // Load school profile to get wallet balance and school ID
+        await loadSchoolProfile();
+
+        // Setup form submission
+        const form = document.getElementById("fundWalletForm");
+        form.addEventListener("submit", handleFormSubmit);
+      });
+
+      // Load school profile
+      async function loadSchoolProfile() {
+        try {
+          const response = await fetch("/api/schools/profile", {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            currentSchool = data.school;
+            // Update balance display
+            const balance = parseFloat(currentSchool.walletBalance || 0);
+            document.getElementById(
+              "currentBalance"
+            ).textContent = `₦${balance.toFixed(2)}`;
+          } else {
+            console.error("Failed to load school profile data");
+          }
+        } catch (error) {
+          console.error("Error loading profile:", error);
+        }
+      }
+
+      // Select quick amount
+      function selectQuickAmount(amount) {
+        // Remove active class from all buttons
+        document.querySelectorAll(".quick-amount-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        // Add active class to clicked button
+        event.target.closest(".quick-amount-btn").classList.add("active");
+
+        // Set amount in input
+        document.getElementById("amount").value = amount;
+      }
+
+      // Handle form submission
+      async function handleFormSubmit(e) {
+        e.preventDefault();
+
+        const amount = document.getElementById("amount").value;
+        const submitBtn = document.getElementById("submitBtn");
+
+        // Validate amount
+        if (!amount || parseFloat(amount) < 1000) {
+          alert("Minimum funding amount is ₦1000");
+          return;
+        }
+
+        if (!currentSchool) {
+          alert("School profile not loaded");
+          return;
+        }
+
+        // Get user data
+        const user = AuthUtils.getUser();
+
+        // Show loading
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Processing...</span><span class="material-symbols-outlined">hourglass_top</span>';
+
+        try {
+          const response = await fetch("/api/payments/initialize-school-wallet-funding", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+            body: JSON.stringify({
+              amount: parseFloat(amount),
+              email: user.email,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            // Redirect to Paystack payment page
+            window.location.href = data.data.authorization_url;
+          } else {
+            alert(data.message || "Failed to initialize payment");
+          }
+        } catch (error) {
+          console.error("Funding error:", error);
+          alert("Please check your connection and try again.");
+        } finally {
+          // Hide loading
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Proceed to Payment</span><span class="material-symbols-outlined">arrow_forward</span>';
+        }
+      }
+    </script>
+  </body>
+</html>

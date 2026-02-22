@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <!-- Header -->
+      <header class="auth-header">
+        <button class="btn-back" onclick="goBack()">
+          <svg class="back-icon" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"
+            ></path>
+          </svg>
+        </button>
+        <h1 class="auth-logo">Sign Up</h1>
+      </header>
+
+      <!-- Main Content -->
+      <main class="auth-main">
+        <div class="auth-content">
+          <div class="auth-intro">
+            <h2 class="auth-title">Create Account</h2>
+            <p class="auth-subtitle">Join VeeTech Edu today</p>
+          </div>
+
+          <form class="auth-form" id="signupForm">
+            <div class="form-group">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                class="form-input"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword" class="form-label"
+                >Confirm Password</label
+              >
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                class="form-input"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="grade" class="form-label">Class</label>
+              <input
+                type="text"
+                id="grade"
+                name="grade"
+                class="form-input"
+                placeholder="E.g SS2"
+              />
+              <p class="form-note">
+                If you're an external student you can leave this space blank
+              </p>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full btn-submit">
+              Create Account
+            </button>
+          </form>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="auth-footer">
+        <p class="footer-text">
+          Already have an account?
+          <a href="login.html" class="footer-link">Sign in</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/auth-utils.js"></script>
+
+    <!-- <script>
+      // Student signup handler
+      const signupForm = document.getElementById("signupForm");
+      if (signupForm) {
+        signupForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const password = document.getElementById("password").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+          if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+          }
+
+          const formData = {
+            fullName: document.getElementById("fullName").value,
+            email: document.getElementById("email").value,
+            password: password,
+            grade: document.getElementById("grade").value || null,
+          };
+
+          try {
+            const response = await fetch("/api/students/register", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(formData),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+              localStorage.setItem("pendingEmail", formData.email);
+              alert(
+                "Registration successful! Please check your email for verification."
+              );
+              window.location.href = "/email-verification.html";
+            } else {
+              alert(data.message || "Registration failed. Please try again.");
+            }
+          } catch (error) {
+            console.error("Registration error:", error);
+            alert("An error occurred. Please try again.");
+          }
+        });
+      }
+    </script> -->
+  </body>
+</html>

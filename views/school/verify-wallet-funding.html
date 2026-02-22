@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech - Verify School Wallet Funding</title>
+    <link rel="stylesheet" href="/css/global.css" />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: var(--bg);
+        color: var(--text);
+      }
+      .container {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Verifying your payment...</h1>
+      <p>
+        Please wait while we verify your payment. You will be redirected
+        shortly.
+      </p>
+    </div>
+    <script src="/js/libs/coolalert.min.js"></script>
+    <script src="/js/auth-utils.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const reference = urlParams.get("reference");
+
+        if (reference) {
+          try {
+            const response = await fetch(
+              `/api/payments/verify-school-wallet-funding/${reference}`,
+              {
+                headers: {
+                  Authorization: `Bearer ${localStorage.getItem("token")}`,
+                },
+              }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+              UIUtils.showToast(
+                "success",
+                "Wallet Funded!",
+                data.message ||
+                  "Your school wallet has been funded successfully."
+              );
+              setTimeout(() => {
+                window.location.href = "/school/school-dashboard.html";
+              }, 2000);
+            } else {
+              UIUtils.showToast(
+                "error",
+                "Verification Failed",
+                data.message || "Verification failed. Please try again."
+              );
+              setTimeout(() => {
+                window.location.href = "/school/fund-wallet.html";
+              }, 2000);
+            }
+          } catch (error) {
+            console.error("Verification error:", error);
+            UIUtils.showToast(
+              "error",
+              "Network Error",
+              "Please check your connection and try again."
+            );
+            setTimeout(() => {
+              window.location.href = "/school/fund-wallet.html";
+            }, 4000);
+          }
+        } else {
+          // Handle case where reference is not in the URL
+          UIUtils.showToast(
+            "error",
+            "No payment reference found.",
+            "Please try funding your wallet again."
+          );
+          // Using simple alert as fallback
+          alert("No payment reference found.");
+          setTimeout(() => {
+            window.location.href = "/school/fund-wallet.html";
+          }, 2000);
+        }
+      });
+    </script>
+  </body>
+</html>
