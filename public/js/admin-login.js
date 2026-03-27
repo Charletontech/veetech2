@@ -19,8 +19,7 @@ if (adminForm) {
       const data = await response.json();
 
       if (response.ok) {
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data.user));
+        AuthUtils.setAuth(data.token, data.user);
         window.location.href = "/admin/admin-dashboard.html";
       } else {
         alert(data.message || "Login failed. Please try again.");

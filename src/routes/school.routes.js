@@ -1,7 +1,8 @@
 const express = require("express");
 const router = express.Router();
 const { protect, authorize } = require("../middleware/auth");
-const { User, School, Student, Subscription } = require("../models");
+const { User, School, Student, Subscription, ExamResult } = require("../models");
+const sequelize = require("../config/database");
 const { generateTempPassword } = require("../utils/generateCode");
 const emailService = require("../services/emailService");
 const { signToken } = require("../controllers/authController");
@@ -10,6 +11,7 @@ const { signToken } = require("../controllers/authController");
 // @route   POST /api/schools/register
 // @access  Public
 router.post("/register", async (req, res, next) => {
+  const t = await sequelize.transaction();
   try {
     const {
       schoolName,
@@ -22,9 +24,18 @@ router.post("/register", async (req, res, next) => {
       password,
     } = req.body;
 
+    // Basic validation
+    if (!schoolName || !schoolAddress || !schoolEmail || !adminName || !adminEmail || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide all required fields (School Name, Address, Email, Admin Name, Admin Email, and Password)",
+      });
+    }
+
     // Check if email exists
     const existingUser = await User.findOne({ where: { email: adminEmail } });
     if (existingUser) {
+      await t.rollback();
       return res.status(409).json({
         success: false,
         message: "Email already registered",
@@ -37,7 +48,7 @@ router.post("/register", async (req, res, next) => {
       password,
       role: "school",
       isEmailVerified: true, // Auto-verify for schools
-    });
+    }, { transaction: t });
 
     // Create school
     const school = await School.create({
@@ -50,7 +61,9 @@ router.post("/register", async (req, res, next) => {
       adminEmail,
       adminPhone,
       status: "pending",
-    });
+    }, { transaction: t });
+
+    await t.commit();
 
     const token = signToken(user.id);
 
@@ -70,6 +83,8 @@ router.post("/register", async (req, res, next) => {
       },
     });
   } catch (error) {
+    await t.rollback();
+    console.error("School registration error:", error);
     next(error);
   }
 });
@@ -174,6 +189,18 @@ router.get("/students", async (req, res, next) => {
 
     const students = await Student.findAll({
       where: { schoolId: school.id },
+      attributes: {
+        include: [
+          [
+            sequelize.literal(`(
+              SELECT COUNT(*)
+              FROM ExamResults AS er
+              WHERE er.studentId = Student.id
+            )`),
+            "examCount",
+          ],
+        ],
+      },
       include: [{ model: User, attributes: ["email", "isEmailVerified"] }],
       order: [["createdAt", "DESC"]],
     });

@@ -30,6 +30,9 @@ ExamSession.belongsTo(Student, { foreignKey: "studentId" });
 Student.hasMany(ExamResult, { foreignKey: "studentId", onDelete: "CASCADE" });
 ExamResult.belongsTo(Student, { foreignKey: "studentId" });
 
+School.hasMany(ExamResult, { foreignKey: "schoolId", onDelete: "SET NULL" });
+ExamResult.belongsTo(School, { foreignKey: "schoolId" });
+
 Student.hasMany(StudentSubscriptions, {
   foreignKey: "studentId",
   onDelete: "CASCADE",

@@ -453,6 +453,70 @@ router.put("/change-password", async (req, res, next) => {
   }
 });
 
+// @desc    Get school analytics (exam counts)
+// @route   GET /api/admin/schools/:id/analytics
+// @access  Private (Admin)
+router.get("/schools/:id/analytics", async (req, res, next) => {
+  try {
+    const { period = "1day" } = req.query;
+    const schoolId = parseInt(req.params.id);
+
+    if (isNaN(schoolId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid school ID",
+      });
+    }
+
+    let startDate = new Date();
+    startDate.setHours(0, 0, 0, 0);
+
+    if (period === "1week") {
+      startDate.setDate(startDate.getDate() - 7);
+    } else if (period === "1month") {
+      startDate.setMonth(startDate.getMonth() - 1);
+    } else if (period === "6months") {
+      startDate.setMonth(startDate.getMonth() - 6);
+    }
+
+    console.log(`[Analytics] School: ${schoolId}, Period: ${period}, StartDate: ${startDate.toISOString()}`);
+
+    // Count exams for all students of this school
+    const examCount = await ExamResult.count({
+      include: [
+        {
+          model: Student,
+          where: { schoolId: schoolId },
+          required: true,
+        },
+      ],
+      where: {
+        completedAt: {
+          [Op.gte]: startDate,
+        },
+      },
+    });
+
+    console.log(`[Analytics] Result for school ${schoolId}: ${examCount} exams`);
+
+    const school = await School.findByPk(schoolId, {
+      attributes: ["schoolName"],
+    });
+
+    res.status(200).json({
+      success: true,
+      data: {
+        schoolName: school ? school.schoolName : "N/A",
+        examCount,
+        period,
+        startDate,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // @desc    Get all subscriptions
 // @route   GET /api/admin/subscriptions
 // @access  Private (Admin)

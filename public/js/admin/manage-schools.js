@@ -42,7 +42,7 @@ async function loadSchools(page = 1) {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
-      }
+      },
     );
 
     if (response.ok) {
@@ -84,16 +84,19 @@ function displaySchools(schools) {
                         <p class="school-detail">
                             <span class="material-symbols-outlined">groups</span>
                             ${school.registeredStudents}/${
-        school.totalStudents
-      } Students
+                              school.totalStudents
+                            } Students
                         </p>
                     </div>
                     <div class="school-status">
                         <span class="status-badge status-${school.status}">${
-        school.status
-      }</span>
+                          school.status
+                        }</span>
                     </div>
                     <div class="school-actions">
+                        <button class="btn-icon" onclick="viewAnalytics(${school.id})" title="View Analytics">
+                            <span class="material-symbols-outlined">analytics</span>
+                        </button>
                         <button class="btn-icon" onclick="viewSchoolDetails(${
                           school.id
                         })" title="View Details">
@@ -131,7 +134,7 @@ function displaySchools(schools) {
                         }
                     </div>
                 </div>
-            `
+            `,
     )
     .join("");
 }
@@ -139,9 +142,8 @@ function displaySchools(schools) {
 function updatePagination(pagination) {
   currentPage = pagination.currentPage;
   totalPages = pagination.totalPages;
-  document.getElementById(
-    "pageInfo"
-  ).textContent = `Page ${currentPage} of ${totalPages}`;
+  document.getElementById("pageInfo").textContent =
+    `Page ${currentPage} of ${totalPages}`;
   document.getElementById("btnPrev").disabled = currentPage === 1;
   document.getElementById("btnNext").disabled = currentPage === totalPages;
 }
@@ -170,6 +172,10 @@ function nextPage() {
   }
 }
 
+function viewAnalytics(schoolId) {
+  window.location.href = `/admin/school-analytics.html?id=${schoolId}`;
+}
+
 async function viewSchoolDetails(schoolId) {
   try {
     const response = await fetch(`/api/admin/schools/${schoolId}`, {
@@ -187,7 +193,8 @@ async function viewSchoolDetails(schoolId) {
   }
 }
 
-function displaySchoolDetailsModal(school) {
+function displaySchoolDetailsModal({ school }) {
+  console.log(school);
   const content = document.getElementById("schoolDetailsContent");
   content.innerHTML = `
                 <div class="details-grid">
@@ -228,13 +235,13 @@ function displaySchoolDetailsModal(school) {
                     <div class="detail-item">
                         <span class="detail-label">Status:</span>
                         <span class="status-badge status-${school.status}">${
-    school.status
-  }</span>
+                          school.status
+                        }</span>
                     </div>
                     <div class="detail-item">
                         <span class="detail-label">Registered:</span>
                         <span class="detail-value">${new Date(
-                          school.createdAt
+                          school.createdAt,
                         ).toLocaleDateString()}</span>
                     </div>
                     <div class="detail-item">

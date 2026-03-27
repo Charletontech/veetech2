@@ -42,7 +42,7 @@ if (loginForm) {
         UIUtils.showToast(
           "info",
           "Pending Approval!",
-          data.message || "Please verify your email or await approval."
+          data.message || "Please verify your email or await approval.",
         );
 
       if (response.ok) {
@@ -60,7 +60,7 @@ if (loginForm) {
         UIUtils.showToast(
           "info",
           "Invalid credentials!",
-          data.message || "Your email or password is incorrect."
+          data.message || "Your email or password is incorrect.",
         );
       }
     } catch (error) {
@@ -68,7 +68,7 @@ if (loginForm) {
       UIUtils.showToast(
         "error",
         "Network Error",
-        "Network error. Please check your connection."
+        "Network error. Please check your connection.",
       );
     } finally {
       UIUtils.hideLoading(submitBtn);
@@ -106,7 +106,7 @@ if (signupForm) {
       UIUtils.showToast(
         "error",
         "Password Error",
-        "Password must be at least 8 characters with uppercase, lowercase, and numbers"
+        "Password must be at least 8 characters with uppercase, lowercase, and numbers",
       );
       return;
     }
@@ -131,7 +131,7 @@ if (signupForm) {
         UIUtils.showToast(
           "success",
           "Registration successful! ",
-          data.message + " You will be redirected to login."
+          data.message + " You will be redirected to login.",
         );
         // "Please check your email."
 
@@ -146,7 +146,7 @@ if (signupForm) {
         UIUtils.showToast(
           "error",
           "Registration Failed!",
-          data.message || "Registration failed. Please try again."
+          data.message || "Registration failed. Please try again.",
         );
       }
     } catch (error) {
@@ -173,34 +173,39 @@ if (schoolRegisterForm) {
     // Validation
     if (!ValidationUtils.isStrongPassword(password)) {
       UIUtils.showToast(
+        "error",
+        "Error",
         "Password must be at least 8 characters with uppercase, lowercase, and numbers",
-        "error"
       );
       return;
     }
 
     if (password !== confirmPassword) {
-      UIUtils.showToast("Passwords do not match!", "error");
+      UIUtils.showToast("info", "Error", "Passwords do not match!");
       return;
     }
 
     const terms = document.getElementById("terms").checked;
     if (!terms) {
-      UIUtils.showToast("Please agree to the Terms of Service", "error");
+      UIUtils.showToast(
+        "info",
+        "Error",
+        "Please agree to the Terms of Service",
+      );
       return;
     }
 
     const formData = {
       schoolName: ValidationUtils.sanitize(
-        document.getElementById("schoolName").value
+        document.getElementById("schoolName").value,
       ),
       schoolAddress: ValidationUtils.sanitize(
-        document.getElementById("schoolAddress").value
+        document.getElementById("schoolAddress").value,
       ),
       schoolEmail: document.getElementById("schoolEmail").value,
       schoolPhone: document.getElementById("schoolPhone").value,
       adminName: ValidationUtils.sanitize(
-        document.getElementById("adminName").value
+        document.getElementById("adminName").value,
       ),
       adminEmail: document.getElementById("adminEmail").value,
       adminPhone: document.getElementById("adminPhone").value,
@@ -212,7 +217,7 @@ if (schoolRegisterForm) {
       !ValidationUtils.isValidEmail(formData.schoolEmail) ||
       !ValidationUtils.isValidEmail(formData.adminEmail)
     ) {
-      UIUtils.showToast("Please enter valid email addresses", "error");
+      UIUtils.showToast("info", "Error", "Please enter valid email addresses");
       return;
     }
 
@@ -221,28 +226,34 @@ if (schoolRegisterForm) {
     try {
       const { response, data } = await APIUtils.post(
         "/api/schools/register",
-        formData
+        formData,
       );
 
       if (response.ok) {
         localStorage.setItem("pendingEmail", formData.adminEmail);
         UIUtils.showToast(
+          "success",
+          "Registration successful!",
           "Registration submitted! Awaiting admin approval.",
-          "success"
         );
 
-        setTimeout(() => {
-          window.location.href = "/email-verification.html";
-        }, 1500);
+        // setTimeout(() => {
+        //   window.location.href = "/email-verification.html";
+        // }, 1500);
       } else {
         UIUtils.showToast(
+          "error",
+          "Registration Failed!",
           data.message || "Registration failed. Please try again.",
-          "error"
         );
       }
     } catch (error) {
       console.error("Registration error:", error);
-      UIUtils.showToast("Network error. Please try again.", "error");
+      UIUtils.showToast(
+        "error",
+        "Network error!",
+        "Network error. Please try again.",
+      );
     } finally {
       UIUtils.hideLoading(submitBtn);
     }
@@ -265,7 +276,7 @@ if (adminLoginForm) {
       UIUtils.showToast(
         "error",
         "Empty Fields!",
-        "Please enter username and password"
+        "Please enter username and password",
       );
       return;
     }
@@ -318,14 +329,14 @@ async function resetPassword() {
       "/api/auth/forgot-password",
       {
         email,
-      }
+      },
     );
 
     if (response.ok) {
       UIUtils.showToast(
         "success",
         "Success",
-        "Password reset link sent to your email!"
+        "Password reset link sent to your email!",
       );
       setTimeout(() => {
         window.location.href = "/login.html";
@@ -334,7 +345,7 @@ async function resetPassword() {
       UIUtils.showToast(
         "error",
         "Failed",
-        data.message || "Failed to send reset link"
+        data.message || "Failed to send reset link",
       );
     }
   } catch (error) {
@@ -359,7 +370,7 @@ async function resendVerification() {
       "/api/auth/resend-verification",
       {
         email,
-      }
+      },
     );
 
     if (response.ok) {

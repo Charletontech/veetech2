@@ -13,6 +13,7 @@ db.authenticate()
 
     // Sync all models (creates tables if they don't exist)
     // return db.sync({ alter: true }); // Use { force: true } to drop and recreate tables
+    // return db.sync();
   })
   .then(() => {
     console.log("✅ Database models synchronized");

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeeTech Admin - School Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/admin-dashboard.css" />
+    <style>
+      .analytics-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        text-align: center;
+        margin-top: 2rem;
+        box-shadow: var(--shadow-md);
+      }
+      .exam-count {
+        font-size: 4rem;
+        font-weight: 900;
+        color: var(--primary);
+        margin: 1rem 0;
+      }
+      .period-label {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .filter-group {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--fg);
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .filter-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+      .school-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .school-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--fg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-container">
+      <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+          <button class="btn-back" onclick="goBack()">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <h1 class="header-title">School Analytics</h1>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="admin-content">
+          <div class="school-header">
+            <h2 class="school-title" id="schoolName">Loading School...</h2>
+            <p class="text-muted">Detailed examination activities</p>
+          </div>
+
+          <!-- Filters -->
+          <div class="filter-group">
+            <button class="filter-btn active" onclick="updatePeriod('1day', this)">Today</button>
+            <button class="filter-btn" onclick="updatePeriod('1week', this)">1 Week</button>
+            <button class="filter-btn" onclick="updatePeriod('1month', this)">1 Month</button>
+            <button class="filter-btn" onclick="updatePeriod('6months', this)">6 Months</button>
+          </div>
+
+          <!-- Result Card -->
+          <div class="analytics-card">
+            <p class="period-label" id="periodDisplay">TODAY</p>
+            <div class="exam-count" id="examCount">0</div>
+            <p class="text-muted">Total Exams Taken by Students</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="/admin/admin-dashboard.html" class="nav-item">
+          <span class="material-symbols-outlined outline">home</span>
+          <p class="nav-label">Dashboard</p>
+        </a>
+        <a href="/admin/manage-schools.html" class="nav-item active">
+          <span class="material-symbols-outlined">school</span>
+          <p class="nav-label">Schools</p>
+        </a>
+        <a href="/admin/manage-subscriptions.html" class="nav-item">
+          <span class="material-symbols-outlined outline">credit_card</span>
+          <p class="nav-label">Subscriptions</p>
+        </a>
+        <a href="/admin/manage-codes.html" class="nav-item">
+          <span class="material-symbols-outlined outline">code</span>
+          <p class="nav-label">Codes</p>
+        </a>
+        <a href="/admin/admin-settings.html" class="nav-item">
+          <span class="material-symbols-outlined outline">settings</span>
+          <p class="nav-label">Settings</p>
+        </a>
+      </nav>
+    </div>
+
+    <script src="/js/auth-utils.js"></script>
+    <script src="/js/admin/school-analytics.js"></script>
+  </body>
+</html>

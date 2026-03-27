@@ -89,13 +89,21 @@ exports.login = async (req, res, next) => {
 exports.adminLogin = async (req, res, next) => {
   try {
     const { username, password } = req.body;
-    console.log("Admin login attempt:", username);
+    console.log("Admin login attempt:", {
+      username,
+      envUsername: process.env.ADMIN_USERNAME,
+      hasEmail: !!process.env.ADMIN_EMAIL,
+    });
 
     // Check admin credentials from environment
     if (
-      username !== process.env.ADMIN_USERNAME ||
+      !process.env.ADMIN_EMAIL ||
+      username !== process.env.ADMIN_EMAIL ||
       password !== process.env.ADMIN_PASSWORD
     ) {
+      console.warn(
+        "Admin login failed: Invalid credentials or missing env variables",
+      );
       return res.status(401).json({
         success: false,
         message: "Invalid credentials",
@@ -114,6 +122,10 @@ exports.adminLogin = async (req, res, next) => {
         role: "admin",
         isEmailVerified: true,
       });
+    } else if (adminUser.role !== "admin") {
+      // Ensure existing admin user has the admin role
+      adminUser.role = "admin";
+      await adminUser.save();
     }
 
     const token = signToken(adminUser.id);
@@ -213,7 +225,7 @@ exports.register = async (req, res, next) => {
       await emailService.sendVerificationEmail(
         email,
         fullName,
-        verificationToken
+        verificationToken,
       );
     } catch (emailError) {
       console.error("Failed to send verification email:", emailError);

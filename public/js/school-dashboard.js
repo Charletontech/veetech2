@@ -126,8 +126,9 @@ function displaySubscriptionInfo(data) {
   }
 
   if (expiryElement) {
-    expiryElement.textContent =
-      new Date(data.expiryDate).toDateString() || "N/A";
+    expiryElement.textContent = data.expiryDate
+      ? new Date(data.expiryDate).toDateString()
+      : "No active subscription";
   }
 
   if (totalStudentsElement) {
@@ -179,7 +180,13 @@ function displayStudents(students) {
                  class="student-avatar">
             <div class="student-info">
                 <p class="student-name">${student.fullName}</p>
-                <p class="student-grade">${student.grade || "N/A"}</p>
+                <div class="student-meta">
+                  <p class="student-grade">${student.grade || "N/A"}</p>
+                  <p class="student-exams">
+                    <span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">history_edu</span>
+                    ${student.examCount || 0} Exams
+                  </p>
+                </div>
             </div>
             <button class="btn-delete" onclick="deleteStudent(${student.id})">
                 <span class="material-symbols-outlined">delete</span>

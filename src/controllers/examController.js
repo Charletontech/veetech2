@@ -6,11 +6,28 @@ const {
   School,
   Subscription,
   AccessCode,
+  User,
 } = require("../models");
 const examService = require("../services/examService");
 const checkStudentSubscription = require("../utils/checkStudentSubscription");
 const { mapSubjectToAPI } = require("../utils/subjectMapper");
 const { Op } = require("sequelize");
+
+const maskEmail = (email = "") => {
+  const [localPart, domain] = String(email).split("@");
+
+  if (!localPart || !domain) {
+    return "";
+  }
+
+  if (localPart.length <= 2) {
+    return `${localPart[0] || ""}***@${domain}`;
+  }
+
+  return `${localPart.slice(0, 2)}${"*".repeat(
+    Math.max(localPart.length - 2, 3)
+  )}@${domain}`;
+};
 
 // Check if student has access to exam
 const checkStudentAccess = async (studentId, examType) => {
@@ -379,6 +396,7 @@ exports.submitExam = async (req, res, next) => {
     const result = await ExamResult.create({
       sessionId: sessionId || uuidv4(),
       studentId: student.id,
+      schoolId: student.schoolId || null,
       examType,
       subject: examType === "waec" ? subject : null,
       subjects: examType === "jamb" ? JSON.stringify(subjects) : null,
@@ -393,6 +411,7 @@ exports.submitExam = async (req, res, next) => {
       timeTaken: timeTaken || 0,
       answers: JSON.stringify(answers),
       questions: JSON.stringify(questionsWithAnswers),
+      completedAt: new Date(),
     });
 
     res.status(200).json({
@@ -510,6 +529,101 @@ exports.getHistory = async (req, res, next) => {
         correctAnswers: r.correctAnswers,
         completedAt: r.createdAt,
       })),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Get public leaderboard
+// @route   GET /api/exams/leaderboard
+// @access  Public
+exports.getLeaderboard = async (req, res, next) => {
+  try {
+    const limit = Math.min(parseInt(req.query.limit, 10) || 10, 20);
+    const days = Math.min(parseInt(req.query.days, 10) || 30, 90);
+
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const recentResults = await ExamResult.findAll({
+      where: {
+        completedAt: {
+          [Op.gte]: startDate,
+        },
+      },
+      include: [
+        {
+          model: Student,
+          required: true,
+          attributes: ["id", "fullName", "studentId", "grade", "schoolId"],
+          include: [
+            {
+              model: User,
+              required: true,
+              attributes: ["email"],
+            },
+            {
+              model: School,
+              required: false,
+              attributes: ["schoolName"],
+            },
+          ],
+        },
+      ],
+      order: [
+        ["percentage", "DESC"],
+        ["score", "DESC"],
+        ["timeTaken", "ASC"],
+        ["completedAt", "ASC"],
+        ["id", "ASC"],
+      ],
+    });
+
+    const seenStudents = new Set();
+    const leaderboard = [];
+
+    for (const result of recentResults) {
+      if (!result.Student || seenStudents.has(result.studentId)) {
+        continue;
+      }
+
+      seenStudents.add(result.studentId);
+
+      if (leaderboard.length < limit) {
+        leaderboard.push({
+          position: leaderboard.length + 1,
+          studentId: result.Student.id,
+          fullName: result.Student.fullName,
+          email: maskEmail(result.Student.User.email),
+          grade: result.Student.grade,
+          studentCode: result.Student.studentId,
+          schoolName: result.Student.School?.schoolName || "Independent Student",
+          examType: result.examType,
+          subject: result.subject,
+          subjects: Array.isArray(result.subjects)
+            ? result.subjects
+            : result.subjects
+              ? JSON.parse(result.subjects)
+              : null,
+          score: result.score,
+          totalQuestions: result.totalQuestions,
+          percentage: parseFloat(result.percentage),
+          timeTaken: result.timeTaken,
+          completedAt: result.completedAt,
+        });
+      }
+    }
+
+    res.status(200).json({
+      success: true,
+      meta: {
+        periodDays: days,
+        limit,
+        generatedAt: new Date(),
+        totalQualifiedStudents: seenStudents.size,
+      },
+      data: leaderboard,
     });
   } catch (error) {
     next(error);

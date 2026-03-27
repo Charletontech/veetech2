@@ -6,6 +6,10 @@
 const AuthUtils = {
   // Store auth data
   setAuth(token, user) {
+    console.log("Setting new authentication data for role:", user.role);
+    // Clear any existing auth data first to avoid contamination
+    this.clearAuth();
+    
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(user));
     localStorage.setItem("authTimestamp", Date.now().toString());
@@ -35,12 +39,23 @@ const AuthUtils = {
   isAuthenticated() {
     const token = this.getToken();
     const timestamp = localStorage.getItem("authTimestamp");
+    const user = this.getUser();
 
-    if (!token || !timestamp) return false;
+    console.log("Checking authentication:", { 
+      hasToken: !!token, 
+      hasTimestamp: !!timestamp, 
+      userRole: user?.role 
+    });
+
+    if (!token || !timestamp) {
+      console.warn("Authentication failed: Missing token or timestamp");
+      return false;
+    }
 
     // Check if token is older than 7 days (configurable)
     const sevenDays = 7 * 24 * 60 * 60 * 1000;
     if (Date.now() - parseInt(timestamp) > sevenDays) {
+      console.warn("Authentication failed: Token expired");
       this.clearAuth();
       return false;
     }
@@ -51,11 +66,14 @@ const AuthUtils = {
   // Check user role
   hasRole(role) {
     const user = this.getUser();
-    return user.role === role;
+    const hasRole = user.role === role;
+    console.log(`Checking role: required=${role}, current=${user.role}, match=${hasRole}`);
+    return hasRole;
   },
 
   // Clear auth data
   clearAuth() {
+    console.log("Clearing authentication data");
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("authTimestamp");
@@ -72,22 +90,33 @@ const AuthUtils = {
       student: "/student/student-dashboard.html",
     };
 
+    console.log("Redirecting to dashboard for role:", user.role);
     window.location.href = roleRoutes[user.role] || "/login.html";
   },
 
   // Check auth and redirect if not authenticated
   requireAuth(requiredRole = null) {
+    console.log(`requireAuth called for role: ${requiredRole || 'any'}`);
+    
     if (!this.isAuthenticated()) {
-      window.location.href = "/login.html";
+      console.error("Not authenticated, redirecting to login");
+      // If we require admin, redirect to admin login
+      if (requiredRole === "admin") {
+        window.location.href = "/admin/admin-login.html";
+      } else {
+        window.location.href = "/login.html";
+      }
       return false;
     }
 
     if (requiredRole && !this.hasRole(requiredRole)) {
+      console.error(`Role mismatch: required ${requiredRole}`);
       alert("Unauthorized access");
       this.redirectToDashboard();
       return false;
     }
 
+    console.log("Authentication verified");
     return true;
   },
 
@@ -154,7 +183,13 @@ const APIUtils = {
       // Handle unauthorized
       if (response.status === 401) {
         AuthUtils.clearAuth();
-        window.location.href = "/login.html";
+        
+        // If we are on an admin path, redirect to admin login
+        if (window.location.pathname.startsWith('/admin')) {
+          window.location.href = "/admin/admin-login.html";
+        } else {
+          window.location.href = "/login.html";
+        }
         throw new Error("Unauthorized");
       }
 
@@ -232,6 +267,12 @@ const ValidationUtils = {
 
 // UI utilities
 const UIUtils = {
+  _loadingInterval: null, // To store the interval ID for loading messages
+
+  getAlertLibrary() {
+    return typeof window !== "undefined" ? window.CoolAlert : undefined;
+  },
+
   // Show loading state
   showLoading(element) {
     if (element) {
@@ -248,12 +289,22 @@ const UIUtils = {
     }
   },
 
-  showLoadingModal(text) {
+  showLoadingModal(text, intervalId = null) {
     const modal = document.getElementById("loadingModal");
     const modalText = document.getElementById("loadingModalText");
     if (modal && modalText) {
       modalText.textContent = text;
       modal.classList.add("active");
+      if (intervalId) {
+        UIUtils._loadingInterval = intervalId;
+      }
+    }
+  },
+
+  setLoadingModalText(text) {
+    const modalText = document.getElementById("loadingModalText");
+    if (modalText) {
+      modalText.textContent = text;
     }
   },
 
@@ -261,18 +312,31 @@ const UIUtils = {
     const modal = document.getElementById("loadingModal");
     if (modal) {
       modal.classList.remove("active");
+      // Clear any active loading message interval
+      if (UIUtils._loadingInterval) {
+        clearInterval(UIUtils._loadingInterval);
+        UIUtils._loadingInterval = null;
+      }
     }
   },
 
   // Show toast notification (you can enhance this)
   showToast(icon, title, message) {
-    CoolAlert.show({
-      icon: icon,
-      title: title,
-      text: message,
-      showCancelButton: false,
-      showConfirmButton: false,
-    });
+    const alertLibrary = UIUtils.getAlertLibrary();
+
+    if (alertLibrary && typeof alertLibrary.show === "function") {
+      alertLibrary.show({
+        icon: icon,
+        title: title,
+        text: message,
+        showCancelButton: false,
+        showConfirmButton: false,
+      });
+      return;
+    }
+
+    const fallbackMessage = [title, message].filter(Boolean).join("\n");
+    window.alert(fallbackMessage || "An action was completed.");
   },
 
   showDialog(
@@ -282,22 +346,36 @@ const UIUtils = {
     callback = null,
     confirmButtonText = "Confirm",
     cancelCallback = null,
-    cancelButtonText = "Cancel",
+    cancelButtonText = "Cancel"
   ) {
-    CoolAlert.show({
-      title: title,
-      text: message,
-      icon: icon,
-      showCancelButton: true,
-      confirmButtonText,
-      cancelButtonText,
-    }).then((result) => {
-      if (result.isConfirmed && callback) {
-        callback();
-      } else if (result.dismiss === "cancel" && cancelCallback) {
-        cancelCallback();
-      }
-    });
+    const alertLibrary = UIUtils.getAlertLibrary();
+
+    if (alertLibrary && typeof alertLibrary.show === "function") {
+      alertLibrary
+        .show({
+          title: title,
+          text: message,
+          icon: icon,
+          showCancelButton: true,
+          confirmButtonText,
+          cancelButtonText,
+        })
+        .then((result) => {
+          if (result.isConfirmed && callback) {
+            callback();
+          } else if (result.dismiss === "cancel" && cancelCallback) {
+            cancelCallback();
+          }
+        });
+      return;
+    }
+
+    const confirmed = window.confirm([title, message].filter(Boolean).join("\n"));
+    if (confirmed && callback) {
+      callback();
+    } else if (!confirmed && cancelCallback) {
+      cancelCallback();
+    }
   },
 
   // Show confirmation dialog

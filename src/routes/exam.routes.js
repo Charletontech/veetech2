@@ -3,6 +3,8 @@ const router = express.Router();
 const examController = require('../controllers/examController');
 const { protect, authorize } = require('../middleware/auth');
 
+router.get('/leaderboard', examController.getLeaderboard);
+
 router.use(protect);
 router.use(authorize('student'));
 

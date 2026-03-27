@@ -697,6 +697,11 @@ function toggleMenu() {
             <span class="material-symbols-outlined">home</span>
             <span>Dashboard</span>
           </a>
+
+          <a href="/leaderboard.html" class="settings-item">
+            <span class="material-symbols-outlined">leaderboard</span>
+            <span>Leaderboard</span>
+          </a>
           
           <a href="/student/student-settings.html" class="settings-item">
             <span class="material-symbols-outlined">settings</span>

@@ -19,6 +19,14 @@ const ExamResult = sequelize.define('ExamResult', {
       key: 'id'
     }
   },
+  schoolId: {
+    type: DataTypes.INTEGER,
+    references: {
+      model: 'Schools',
+      key: 'id'
+    },
+    defaultValue: null
+  },
   examType: {
     type: DataTypes.ENUM('waec', 'jamb'),
     allowNull: false

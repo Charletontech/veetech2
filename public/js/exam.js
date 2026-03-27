@@ -14,11 +14,42 @@ let examData = {
   duration: 0,
 };
 
+const loadingMessages = [
+  "Fetching exam questions...",
+  "Setting up your exam environment...",
+  "Preparing examination interface...",
+  "Almost there! Just a moment...",
+];
+
+let messageIndex = 0;
+const MESSAGE_INTERVAL_MS = 17000; // 15 seconds
+
+function startLoadingMessageSequence() {
+  // Clear any existing interval to prevent multiple timers
+  if (UIUtils._loadingInterval) {
+    clearInterval(UIUtils._loadingInterval);
+    UIUtils._loadingInterval = null;
+  }
+
+  messageIndex = 0; // Reset index for a new sequence
+  UIUtils.setLoadingModalText(loadingMessages[messageIndex]);
+
+  const intervalId = setInterval(() => {
+    messageIndex = (messageIndex + 1) % loadingMessages.length;
+    UIUtils.setLoadingModalText(loadingMessages[messageIndex]);
+  }, MESSAGE_INTERVAL_MS);
+
+  UIUtils.showLoadingModal(loadingMessages[messageIndex], intervalId); // Pass intervalId
+}
+
 // Initialize exam from localStorage or URL params
 function initExam() {
   const urlParams = new URLSearchParams(window.location.search);
   examData.examType = urlParams.get("type") || localStorage.getItem("examType");
-  examData.year = urlParams.get("year") || localStorage.getItem("examYear") || new Date().getFullYear();
+  examData.year =
+    urlParams.get("year") ||
+    localStorage.getItem("examYear") ||
+    new Date().getFullYear();
 
   if (!examData.examType) {
     window.location.href = "/student/student-dashboard.html";
@@ -63,7 +94,7 @@ function initExam() {
 async function loadExamConfig() {
   try {
     const response = await APIUtils.get(
-      `/api/exams/config?type=${examData.examType.toLowerCase()}`
+      `/api/exams/config?type=${examData.examType.toLowerCase()}`,
     );
 
     const config = response.data.config;
@@ -80,7 +111,7 @@ async function loadExamConfig() {
     UIUtils.showToast(
       "error",
       "Configuration Error",
-      "Failed to load exam configuration. Please try again."
+      "Failed to load exam configuration. Please try again.",
     );
   }
 }
@@ -89,9 +120,8 @@ async function loadExamConfig() {
 function updateInstructionsUI(config) {
   document.getElementById("examType").textContent = config.name;
   document.getElementById("examFullName").textContent = config.fullName;
-  document.getElementById(
-    "examDuration"
-  ).textContent = `${config.duration} minutes`;
+  document.getElementById("examDuration").textContent =
+    `${config.duration} minutes`;
   document.getElementById("examQuestions").textContent =
     config.totalQuestions || config.questionsPerSubject;
 
@@ -125,7 +155,7 @@ function createJAMBSubjectsDisplay(subjects) {
           <span class="subject-number">${index + 1}</span>
           <span class="subject-name">${subject}</span>
         </div>
-      `
+      `,
         )
         .join("")}
     </div>
@@ -135,6 +165,7 @@ function createJAMBSubjectsDisplay(subjects) {
 // Start exam
 async function initiateExam() {
   UIUtils.showLoadingModal("Preparing your exam...");
+  // startLoadingMessageSequence(); // Start the message sequence immediately
 
   const studentProfile = JSON.parse(sessionStorage.getItem("studentProfile"));
   if (!studentProfile) {
@@ -142,7 +173,7 @@ async function initiateExam() {
     UIUtils.showToast(
       "error",
       "Profile Error",
-      "Student profile not found. Please log in again."
+      "Student profile not found. Please log in again.",
     );
     setTimeout(() => {
       window.location.href = "/login.html";
@@ -151,18 +182,19 @@ async function initiateExam() {
   }
 
   if (studentProfile.accessSource === "individual") {
-    UIUtils.hideLoadingModal();
+    UIUtils.hideLoadingModal(); // Hide initial loading modal to show dialog
     UIUtils.showDialog(
       "info",
       "Select Exam Access",
       "Do you want to use an access code or an active subscription to unlock this exam?",
-      () => { // Confirm callback -> Use Access Code
+      () => {
+        // Confirm callback -> Use Access Code
         CoolAlert.show({
           title: "Enter Access Code",
           html: `
-           <input id=\"accessCodeInput\" 
-           type=\"text\" 
-           placeholder=\"Enter access code\" 
+           <input id=\"accessCodeInput\"
+           type=\"text\"
+           placeholder=\"Enter access code\"
            style=\"width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px;\">
           `,
           icon: "info",
@@ -171,7 +203,9 @@ async function initiateExam() {
           cancelButtonText: "Cancel",
         }).then((result) => {
           if (result.isConfirmed) {
-            const accessCode = document.getElementById("accessCodeInput").value.trim();
+            const accessCode = document
+              .getElementById("accessCodeInput")
+              .value.trim();
             if (!accessCode) {
               CoolAlert.show({
                 title: "Error",
@@ -180,23 +214,31 @@ async function initiateExam() {
               });
             } else {
               UIUtils.showLoadingModal("Verifying your access code...");
+              // Wait a few seconds before starting the illusion
+              setTimeout(() => {
+                startLoadingMessageSequence();
+              }, 5000);
               startExam(accessCode);
             }
           }
         });
       },
       "Use Access Code",
-      () => { // Cancel callback -> Use Subscription
+      () => {
+        // Cancel callback -> Use Subscription
         UIUtils.showLoadingModal("Checking your subscription status...");
+        // Wait a few seconds before starting the illusion
+        setTimeout(() => {
+          startLoadingMessageSequence();
+        }, 5000);
         startExam();
       },
-      "Use Subscription"
+      "Use Subscription",
     );
   } else {
     startExam();
   }
 }
-
 async function startExam(accessCode = null) {
   try {
     const requestBody = {
@@ -255,7 +297,7 @@ async function startExam(accessCode = null) {
       UIUtils.showToast(
         "success",
         "Exam Started",
-        "Good luck with your examination!"
+        "Good luck with your examination!",
       );
 
       setTimeout(() => {
@@ -266,14 +308,14 @@ async function startExam(accessCode = null) {
       UIUtils.showToast(
         "error",
         "Access Denied",
-        response.data.message || "You do not have access to start this exam"
+        response.data.message || "You do not have access to start this exam",
       );
     } else {
       UIUtils.hideLoadingModal();
       UIUtils.showToast(
         "error",
         "Start Failed",
-        response.data.message || "Failed to start exam"
+        response.data.message || "Failed to start exam",
       );
     }
   } catch (error) {
@@ -282,7 +324,7 @@ async function startExam(accessCode = null) {
     UIUtils.showToast(
       "error",
       "Error",
-      "Failed to start exam. Please try again."
+      "Failed to start exam. Please try again.",
     );
   }
 }
@@ -319,7 +361,7 @@ function loadExamSession() {
       UIUtils.showToast(
         "error",
         "Session Error",
-        "Exam questions not found. Please start a new exam."
+        "Exam questions not found. Please start a new exam.",
       );
       setTimeout(() => {
         window.location.href = "/student/student-dashboard.html";
@@ -328,7 +370,7 @@ function loadExamSession() {
     }
 
     console.log(
-      `Loaded exam session with ${examData.questions.length} questions`
+      `Loaded exam session with ${examData.questions.length} questions`,
     );
     displayQuestion();
     startTimer();
@@ -451,7 +493,7 @@ function startTimer() {
       UIUtils.showToast(
         "warning",
         "Time Up!",
-        "Your exam will be submitted automatically."
+        "Your exam will be submitted automatically.",
       );
       setTimeout(() => {
         submitExam();
@@ -479,7 +521,7 @@ function confirmSubmit() {
       `You have ${unanswered} unanswered question(s). Are you sure you want to submit?`,
       () => {
         document.getElementById("submitModal").classList.add("active");
-      }
+      },
     );
   } else {
     document.getElementById("submitModal").classList.add("active");
@@ -547,7 +589,7 @@ async function submitExam() {
       UIUtils.showToast(
         "success",
         "Exam Submitted",
-        "Your exam has been submitted successfully!"
+        "Your exam has been submitted successfully!",
       );
 
       setTimeout(() => {
@@ -557,7 +599,7 @@ async function submitExam() {
       UIUtils.showToast(
         "error",
         "Submission Failed",
-        response.data.message || "Failed to submit exam"
+        response.data.message || "Failed to submit exam",
       );
     }
   } catch (error) {
@@ -565,7 +607,7 @@ async function submitExam() {
     UIUtils.showToast(
       "error",
       "Submission Error",
-      "Failed to submit exam. Please try again."
+      "Failed to submit exam. Please try again.",
     );
   }
 }
@@ -578,7 +620,7 @@ function confirmExit() {
     "Are you sure you want to exit? Your progress will be lost.",
     () => {
       exitExam();
-    }
+    },
   );
 }
 
